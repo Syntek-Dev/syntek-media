@@ -13,6 +13,10 @@ Dates are DD/MM/YYYY. The design behind every entry is `DESIGN.md`; entries cite
 
 ## [Unreleased]
 
+### Changed
+
+- **`family-shared.json` records `unreleased` again** after the `v0.13.0` tag (DESIGN.md Section 7, D80; syntek-author D48's release rule; `.claude/CLAUDE.md` Section 9). This is what `shipped-seeds.sh --write-manifest` writes on the first commit after a release tag, so that check 23 holds on every commit until the next release. Development only: nothing ships.
+
 ## [0.13.0] - 29/11/2026
 
 Adds D97 and D98. A project can now keep its own work in three more places that every update leaves alone: `toolkit/local/` for its own scripts, data and notes (D97), and, in the user guide, `how-to/src/project/` for its own guide chapters and `how-to/workflows/local/` for its own how-to procedures (D98, with syntek-author's D62). Media vendors syntek-author `v0.13.0`, whose guard, update script and seed deny open those two folders and keep the rest of the guide read-only.
