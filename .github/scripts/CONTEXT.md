@@ -59,8 +59,9 @@ Grouped by what each script reads:
   in the family's own format (owner `syntek-media`, each file's source, bytes, sha256 and mode,
   the link's target, each block's markers, bytes and sha256, and `rules-web-tools`'s
   `destination`), so that syntek-author's `family-shared.sh --sibling` can read it too.
-  Today the set is 43 files and four blocks ('questions', 'migrations', 'update' and
-  'rules-web-tools') from syntek-author's `v0.12.0` tag (`SM_FAMILY_RELEASE`).
+  Today the set is 47 files and four blocks ('questions', 'migrations', 'update' and
+  'rules-web-tools') from syntek-author's `v0.13.0` tag (`SM_FAMILY_RELEASE`), D98's four pair
+  files of `how-to/src/project/` and `how-to/workflows/local/` among them.
   `shipped-seeds.sh --write-manifest` alone writes it, after a re-vendor; `shipped-seeds.sh`
   checks 21–27 hold the vendored files, the four blocks and the renders to it, and
   `coexist-test.sh` check 22 holds it, entry by entry, to the `--author` tree's own manifest (in
@@ -115,8 +116,8 @@ Grouped by what each script reads:
   pair, and its checks 12–17 reach media's procedures and guides there; `line-cap.sh` caps the
   chapters of `how-to/src/`, which are instructional; `doc-references.sh` check 6 treats
   syntek-author's guide folders under `how-to/` as syntek-author paths; and `shipped-brands.sh`
-  check 16 refuses a path media ships there outside the family's thirteen and media's three
-  `syntek-media/` folders.
+  check 16 refuses a path media ships there outside the family's seventeen (D98's two project
+  folders' pairs among them) and media's three `syntek-media/` folders.
 - **The renders** that `generate-all.sh` produces (twelve, named `<kind>--<profile>` because the
   kinds carry a hyphen: business, author-fiction and author-nonfiction × defaults, all, minimal,
   and over-author; `business--minimal` ships `blog` without `website`, so a file that backticks a
@@ -208,15 +209,15 @@ Grouped by what each script reads:
 
 ## The spine set, as the audits compute it
 
-`DESIGN.md` Section 2 allows variant tokens and conditional blocks only in the spine set. The
-audits compute it from `DESIGN.md` and `copier.yml` together: the root spine (the eight rules
-files and the answers file); the fifty copy-only shared paths (D11's nineteen, D80's seventeen
-and D84's fourteen: the family client files that carry the shared question keys among them); every
-`_skip_if_exists` seed; every seed-once example; and every index file — a `CONTEXT.md` or
-`CLAUDE.md` whose folder holds a gated descendant. An index file's gates must be shipping gates:
-a `BRAND_KIND` mode gate, list membership exactly as `DESIGN.md` Section 3.5 writes it
-(`'youtube' in PLATFORMS`, `'codex' in AGENT_CLIENTS`), or the negation of a templated
-`_exclude` line — never a copy-only or seed-once gate.
+`DESIGN.md` Section 2 allows variant tokens and conditional blocks only in the spine set. The audits
+compute it from `DESIGN.md` and `copier.yml` together: the root spine (the eight rules files and the
+answers file); the fifty-four copy-only shared paths (D11's nineteen, D80's seventeen, D84's
+fourteen and D98's four: the family client files that carry the shared question keys among them);
+every `_skip_if_exists` seed; every seed-once example; and every index file — a `CONTEXT.md` or
+`CLAUDE.md` whose folder holds a gated descendant. An index file's gates must be shipping gates: a
+`BRAND_KIND` mode gate, list membership exactly as `DESIGN.md` Section 3.5 writes it (`'youtube' in
+PLATFORMS`, `'codex' in AGENT_CLIENTS`), or the negation of a templated `_exclude` line — never a
+copy-only or seed-once gate.
 
 ## Cross-references
 

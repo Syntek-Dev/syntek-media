@@ -15,7 +15,8 @@ these jobs is done the same safe way every time, whoever runs it.
 
 - **Routing:** pick by what you want. Check first for a Workflow aliases row in syntek-author's
   project settings file, where it is present, or a project rule in `.claude/CLAUDE.md` under the
-  heading 'Project-specific rules'; a recorded alias wins.
+  heading 'Project-specific rules'; a recorded alias wins. Then check `how-to/workflows/local/`:
+  a folder there with the procedure's slug replaces it.
 
 | You want to… | Procedure |
 |---|---|
@@ -41,12 +42,13 @@ these jobs is done the same safe way every time, whoever runs it.
 ## Guardrails
 
 - **Never edit these folders**, even when asked: no session edits, writes, moves or deletes a
-  file under `how-to/` (`.claude/rules/syntek-media/06-global-rules.md` Section 3), and every
-  full update puts the procedures back.
+  template's file under `how-to/` (`.claude/rules/syntek-media/06-global-rules.md` Section 3),
+  and every full update puts the procedures back.
 - **The project's own way is recorded where the rules say**
-  (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10): a Workflow aliases row in
+  (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10): a procedure of the same
+  slug in `how-to/workflows/local/`, run as its own folder says; a Workflow aliases row in
   syntek-author's project settings file, naming the procedure by its full folder path, where
-  that file is present, and otherwise a project rule in `.claude/CLAUDE.md` under the heading
+  that file is present; or otherwise a project rule in `.claude/CLAUDE.md` under the heading
   'Project-specific rules'. It wins over the procedure it names.
 - **Never renumber or reuse a number.** Numbering is frozen and append-only.
 - **The author decides.** A step that discards changes, changes an answer or copies files in

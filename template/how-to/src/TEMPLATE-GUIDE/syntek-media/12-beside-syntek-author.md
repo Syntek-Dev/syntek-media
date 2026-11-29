@@ -78,8 +78,9 @@ This chapter explains how the two live together, and how to keep both in step.
 - syntek-author's own guide sits in folders named for it, beside media's folders named `syntek-media/`, and the shared chapters sit outside both.
 - Each template's update puts back its own guide files and the shared ones wherever they differ, and never touches the other template's folders.
 - The guide is read-only in every template's folders alike: read it, and never edit it.
+- Its two folders of yours, `how-to/src/project/` and `how-to/workflows/local/`, serve both templates, and no template's update restores, writes or lists what you put there.
 - Only a template's update, its recovery and the commands its report prints change a file there.
-- To work differently from media's guide, record the difference in syntek-author's project settings file, 00-project.md, under Overrides or Workflow aliases.
+- To work differently from media's guide, record the difference in syntek-author's project settings file, 00-project.md, under Overrides or Workflow aliases, or replace a procedure with one of the same slug in `how-to/workflows/local/`.
 - `how-to/src/TEMPLATE-GUIDE/syntek-media/10-customising.md` explains how.
 
 ## The version you need

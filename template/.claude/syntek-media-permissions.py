@@ -834,6 +834,28 @@ def self_test() -> int:
     check("Antigravity: /how-to/** -> folder how-to", antigravity_folder("/how-to/**") == "how-to")
     check("Antigravity: Edit(/how-to/**) -> deny write_file(how-to)",
           any("deny write_file(how-to)" in n for n in antigravity_plan([("deny", "Edit(/how-to/**)")]).notes))
+    # The guide's six denies: two are folders every client can hold, four name '*' and are reported.
+    guide = [("deny", f"Edit(/how-to/{s})") for s in ("*.md", "docs/**", "src/*.md", "src/TEMPLATE-GUIDE/**",
+                                                       "workflows/*.md", "workflows/syntek-*/**")]
+    held = {"Edit(/how-to/docs/**)": "how-to/docs", "Edit(/how-to/src/TEMPLATE-GUIDE/**)": "how-to/src/TEMPLATE-GUIDE"}
+    starred = [r for _e, r in guide if r not in held]
+    check("OpenCode: the guide's two folder denies -> how-to/docs/* and how-to/src/TEMPLATE-GUIDE/*",
+          [w[1]["resource"] for w in opencode_plan(guide).wanted] == [f"{f}/*" for f in held.values()])
+    check("OpenCode: the guide's four '*' denies are reported, never widened",
+          [u.split(":")[0] for u in opencode_plan(guide).unmapped] == starred)
+    ag6 = antigravity_plan(guide)
+    check("Antigravity: the guide's two folder denies -> deny write_file(how-to/docs), write_file(how-to/src/TEMPLATE-GUIDE)",
+          all(any(f"{r} -> deny write_file({f})" in n for n in ag6.notes) for r, f in held.items()))
+    check("Antigravity: the guide's four '*' denies are reported",
+          [u.split(":")[0] for u in ag6.unmapped] == starred)
+    shipped = [{"action": "edit", "resource": r, "effect": e} for r, e in (
+        ("how-to/*", "deny"), ("how-to/src/project/*", "ask"), ("how-to/workflows/local/*", "ask"),
+        ("how-to/docs/*", "deny"), ("how-to/src/TEMPLATE-GUIDE/*", "deny"))]
+    check("OpenCode: the project folders' asks after how-to/* leave both guide denies in force",
+          all(opencode_state(shipped, w[1]) == "ok" for w in opencode_plan(guide).wanted))
+    check("OpenCode: an ask matching a guide folder, placed after its deny, overrides it",
+          opencode_state(shipped[3:] + [{"action": "edit", "resource": "how-to/*", "effect": "ask"}],
+                         shipped[3]) == "overridden")
     for bad in ("//how-to/**", "/**", "~/how-to/**", "/a/*/b/**"):
         check(f"Antigravity: {bad} names no folder", antigravity_folder(bad) is None)
     check("Gemini CLI: the policy sketch for **/*.pdf", '[^"]*/[^/"]*\\.pdf"' in gemini_policy("Edit(**/*.pdf)", "**/*.pdf"))

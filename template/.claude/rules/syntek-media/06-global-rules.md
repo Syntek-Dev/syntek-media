@@ -52,11 +52,11 @@ that gets read: a platform limit restated in seven files is wrong in six after i
 author's explicit instruction. When a rule looks wrong, report it with a proposed wording, and keep
 working under the rule as written until the author decides.
 
-**The user guide is read-only.** Never edit, write, move or delete a file under `how-to/`, even
-when asked, except through a template's update, its recovery and the commands an update report
-prints for a file there (taking the template's version, `git add`, removing a `.rej` file):
-`.claude/settings.json` denies it, the guide guard (`.claude/hooks/how-to-read-only.sh`)
-refuses it, and every full update puts the guide's files back. A departure is recorded where
+**The user guide is read-only.** Never edit, write, move or delete a file under `how-to/` but
+the author's `how-to/src/project/` and `how-to/workflows/local/`, even when asked, except
+through an update, its recovery and the commands an update report prints for a file there (the
+template's version, `git add`, removing a `.rej` file): `.claude/settings.json` denies it, the
+guide guard (`.claude/hooks/how-to-read-only.sh`) refuses it, and every full update puts the guide's files back. A departure is recorded where
 `.claude/rules/syntek-media/01-layout-and-routing.md` Section 10 says
 (`how-to/src/TEMPLATE-GUIDE/syntek-media/10-customising.md`).
 

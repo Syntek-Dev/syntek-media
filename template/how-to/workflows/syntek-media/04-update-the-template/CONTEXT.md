@@ -38,9 +38,9 @@ syntek-author's update, which follows syntek-author's own procedure, in its own 
 - syntek-media's newer version merged into the project, and
   `.copier-answers.syntek-media.yml` moved forward, committed together on the branch
   `update-syntek-media`.
-- The user guide under `how-to/` put back to the template's text, the shared files the author
-  never changed refreshed, and new settings entries and MCP servers offered once each, as the
-  report lists.
+- The user guide under `how-to/`, but the author's two folders, put back to the template's text, the
+  shared files the author never changed refreshed, and new settings entries and MCP servers offered
+  once each, as the report lists.
 - Two records inside `.git`, refs/syntek-media/template and refs/syntek-media/yours, that keep
   the template's render and the project as it was before the update, for the report's compare
   and take commands.

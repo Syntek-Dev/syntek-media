@@ -38,7 +38,7 @@ brand section of `.claude/rules/syntek-media/01-layout-and-routing.md`, and the 
 | `publishing/` | production | Cut-down plans, captions, thumbnails, post packages, the schedule and the publish log |
 | `toolkit/` | supporting | The command line every render runs through, the platform data and the fallback layouts |
 | `.claude/` | config | Claude Code's manual, rules, memory, settings and skills |
-| `how-to/` | reference | The user guide: chapters, guides and step-by-step procedures (updating, recovering a stopped update, adding a coding-agent client); read-only, put back by every update |
+| `how-to/` | reference | The user guide: chapters, guides and step-by-step procedures (updating, recovering a stopped update, adding a coding-agent client); read-only and put back by every update, but for `how-to/src/project/` and `how-to/workflows/local/`, your own chapters and procedures |
 
 The guide starts at `how-to/src/TEMPLATE-GUIDE/syntek-media/01-overview.md`.
 Each production layer has `docs/` (guides), `src/` (the work) and `workflows/` (step-by-step
@@ -148,7 +148,9 @@ fetch models. Author-edited data stays TOML; tool-written timing is finite JSON.
   Run `/clear` and continue from the handoff in `handoffs/`.
 - The user guide in `how-to/` is read-only: Claude reads it and never edits it, and every update
   puts it back. Start at `how-to/src/TEMPLATE-GUIDE/syntek-media/01-overview.md`; a procedure
-  there, such as updating, is run step by step with its checklist open.
+  there, such as updating, is run step by step with its checklist open. Its two folders of
+  yours, `how-to/src/project/` and `how-to/workflows/local/`, take your own chapters and
+  procedures, and a procedure there with a template procedure's slug replaces it.
 - Two MCP servers ship with the project, keyless: `scrapling` fetches web pages, and asks
   before each of its browser tools; `code-review-graph` maps the repository's code. The rules
   say how each is used (`.claude/rules/syntek-media/06-global-rules.md` Section 13).
@@ -205,7 +207,8 @@ data-root answers in step.
 - **The family-shared files** (the seven family-shared skills, the hooks in `.claude/hooks/`,
   the `handoffs/` pair and the shared files of `how-to/`) are replaced by an update while you
   have not changed them, written where the project never had them, and kept and reported where
-  you edited them, except under `how-to/`, which every full update puts back.
+  you edited them, except under `how-to/`, which every full update puts back, but for your two
+  folders there, `how-to/src/project/` and `how-to/workflows/local/`.
   `.claude/settings.json`, `.mcp.json` and the recorded clients' MCP files gain
   the listed entries and the two MCP servers once each, never one you removed.
 - **Anything else new in a later release** (another shared file, or a settings entry not in the

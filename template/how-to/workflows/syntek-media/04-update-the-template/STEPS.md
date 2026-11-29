@@ -187,7 +187,9 @@ command, the lines starting `-` are the template's and those starting `+` the au
 - **`REJECTED HUNKS`:** the file holds the template's version, and the author's lines are in a
   `.rej` file beside it. Outside `how-to/`, carry over what the author wants from it by hand,
   then delete the `.rej` file. Under `how-to/`, run only the `rm` line the entry prints; where
-  Claude Code refuses it, the author runs it in their own terminal.
+  Claude Code refuses it, the author runs it in their own terminal. A `.rej` file in
+  `how-to/src/project/` or `how-to/workflows/local/` is the author's: carry it over as outside
+  `how-to/`.
 - **`DELETED`:** the template retired the file, or an answer no longer ships it. The author's
   version is in Git; the entry's `restore:` command brings it back if they want it.
 - **`RESTORED`:** a file of the user guide was put back to the template's text, because
@@ -195,7 +197,9 @@ command, the lines starting `-` are the template's and those starting `+` the au
   it. Where they want to keep working their way, record it in syntek-author's project settings
   file, 00-project.md, under Overrides or Workflow aliases, where that file is present, and
   otherwise in `.claude/CLAUDE.md` under the heading 'Project-specific rules'
-  (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10), never in `how-to/`.
+  (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10), or as a procedure of the
+  same slug in `how-to/workflows/local/`, never in a template's file in `how-to/`. Nothing in the
+  author's two folders, `how-to/src/project/` and `how-to/workflows/local/`, is ever restored.
 - **`LEFT AS IT IS`:** a file of the user guide kept its text; act on its `why:` line with the
   author. A copy Git does not hold: commit it or move it out, and the next update puts the
   template's text back. A link, or a path beyond one: make `how-to` a real folder, as step 3
@@ -212,7 +216,10 @@ Note, too, the lines starting `▸ syntek-media: added` that name the settings e
 servers it added, and the other `▸ syntek-media:` lines naming what to add or run by hand. A line
 starting `▸ syntek-media: not added to …, because you allow it` or `…, because a committed
 version of the file held it (you removed it)` names an entry it left out for that reason; it
-needs nothing unless the author wants it back. A line saying a client file exists
+needs nothing unless the author wants it back. A line starting `▸ replaced in` names the guide's
+old single deny, `Edit(/how-to/**)`, swapped for six narrower ones that leave the author's two
+folders in `how-to/` open; a line starting `▸ kept` says an allow of the author's opens
+`how-to/`, so the swap waits for the author to make it by hand. A line saying a client file exists
 but the recorded answers do not name its client sends the author on to
 `how-to/workflows/syntek-media/06-enable-a-coding-agent-client/`, to record it. Where no report
 appeared, look for conflict markers and `.rej` files by hand, with `git status`. _Substantive._

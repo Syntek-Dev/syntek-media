@@ -44,8 +44,9 @@ Then it reads the workflow index of each of the four layers, and resolves the re
 To find what is next, it reads the briefs' status and gate dates, the newest handoff and the project's memory.
 It loads that procedure whole, with its checklist open, obeys its gates, and works in order.
 It favours a finished, approved deliverable over more scaffolding, because only that brings a piece nearer.
-It never routes the guide's own procedures under `how-to/workflows/syntek-media/`.
+It never routes the guide's own procedures under `how-to/workflows/syntek-media/`, nor yours in `how-to/workflows/local/`.
 A session runs one of those as its folder says, step by step with its checklist open.
+A folder of yours in `how-to/workflows/local/` with the same slug as one of the guide's procedures replaces it, and is run as its own folder says.
 Writing work, a blog post's or a newsletter's own words included, goes to the writing router of syntek-author, where present.
 
 ## Mode files

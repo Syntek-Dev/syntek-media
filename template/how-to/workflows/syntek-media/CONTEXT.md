@@ -28,19 +28,21 @@ how-to/workflows/syntek-media/
   confirm before, during and after, each item tagged with its model tier).
 - **Every command runs exactly as written**, from the project's top folder, in bash, zsh or
   another POSIX shell. A value the author chooses is named in the sentence before the command.
-- **Numbers are frozen and append-only**, counted from 01 in this folder. There is no
-  `workflows/local/` here.
+- **Numbers are frozen and append-only**, counted from 01 in this folder. A folder of the
+  project's own in `how-to/workflows/local/` with a procedure's slug, the name after its number,
+  replaces it, whatever its number.
 - **`run-media-workflow` never routes these.** A session runs one as this folder says, step by
   step with its checklist open, and stops for the owner at every step that changes the
-  template's files or a settings file.
+  template's files or a settings file; a replacement in `how-to/workflows/local/` is run as its
+  own folder says.
 
 **Ownership.** Every file here is syntek-media's: template-owned, written by Copier, and put back
 by every full update where it differs, your edits and deletions included; what you had stays in
-Git. This project's own way of doing one of these jobs is recorded in syntek-author's project
-settings file, 00-project.md, as a Workflow aliases row naming the procedure by its full folder
-path, where that file is present, and otherwise in `.claude/CLAUDE.md` under the heading
-'Project-specific rules' (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10),
-never as an edit here.
+Git. This project's own way of doing one of these jobs is a procedure of the same slug in
+`how-to/workflows/local/`, or is recorded in syntek-author's project settings file,
+00-project.md, as a Workflow aliases row naming the procedure by its full folder path, where that
+file is present, and otherwise in `.claude/CLAUDE.md` under the heading 'Project-specific rules'
+(`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10), never as an edit here.
 
 ## Cross-references
 

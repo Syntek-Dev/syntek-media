@@ -93,11 +93,11 @@ Add the file again afterwards, and it is stored through Git LFS.
 The setting the copy wrote into this repository's own Git settings is then harmless, because Git LFS sets the same value.
 
 **An edit under `how-to/` is refused.**
-That is by design: the user guide is read-only.
-Claude Code's deny in `.claude/settings.json`, the rule `Edit(/how-to/**)`, refuses the edit, and the guide guard `.claude/hooks/how-to-read-only.sh` refuses it too.
+That is by design: the user guide is read-only, but for `how-to/src/project/` and `how-to/workflows/local/`, which are yours.
+Claude Code's denies in `.claude/settings.json` and the guide guard `.claude/hooks/how-to-read-only.sh` refuse an edit anywhere else there, and an older settings file's single rule, `Edit(/how-to/**)`, refuses your two folders too until an update swaps it for six narrower ones.
+In OpenCode, an `opencode.json` written before this release refuses your two folders until you add the two asks that `how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md` gives.
 Where an edit got through by another route, the next update puts the file back (`.claude/rules/syntek-media/06-global-rules.md` Section 3).
-To work differently from the guide, record the difference in syntek-author's project settings file, 00-project.md, under Overrides or Workflow aliases, where that file is present.
-Otherwise record it in `.claude/CLAUDE.md` under the heading 'Project-specific rules' (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10).
+To work differently from the guide, record the difference as `how-to/src/TEMPLATE-GUIDE/syntek-media/10-customising.md` explains (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10).
 
 **An edit in a generated or renders folder is refused.**
 That is also by design: the toolkit and ElevenLabs write those files, and nobody edits them by hand.

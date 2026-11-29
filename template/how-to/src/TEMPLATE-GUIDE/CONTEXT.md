@@ -26,6 +26,7 @@ how-to/src/TEMPLATE-GUIDE/
 | Updating, or an update stopped | `how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md` |
 | Adding a coding agent | `how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md` |
 | Keeping binary files on a data root | `how-to/src/TEMPLATE-GUIDE/the-data-root.md` |
+| Looking for this project's own chapters | `how-to/src/project/` |
 | Anything else | your template's folder here |
 
 - **A chapter explains; the rules decide.** Each chapter ends with 'Where the rules live', which
@@ -43,7 +44,7 @@ and lists each in its report; what you had stays in Git. A shared chapter holdin
 template's version waits for that template's update. Only a template's update, its recovery and
 the commands its report prints change a file here. To work differently from a chapter, record
 the difference where the project's rules in `.claude/rules/` say a departure from the guide is
-recorded.
+recorded, or write a chapter of the project's own in `how-to/src/project/`.
 
 ## Cross-references
 

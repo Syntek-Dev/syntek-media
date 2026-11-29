@@ -29,7 +29,7 @@
 #                       author's project would, in the folder that platform gates;
 #                    8. assert.
 #
-#                  Twenty-six checks per brand kind:
+#                  Twenty-seven checks per brand kind:
 #                    1. The project renders.
 #                    2. `copier update` succeeds.
 #                    3. The author's MEMORY.md entry survives.
@@ -148,7 +148,7 @@
 #                       where the copy at the earlier tag holds them, as every copy since 0.5.0
 #                       does; otherwise syntek-author's record where its answers file holds
 #                       them; otherwise [] and repo); it creates no copy-only family path but
-#                       the twenty-seven D81's update script may write where the project never
+#                       the thirty-one D81's update script may write where the project never
 #                       had them (the working-practice files and the guide's, never a client
 #                       file or .mcp.json; D11: Copier never renders one); it delivers
 #                       media's own data-root map and two family scripts, every file of its
@@ -164,7 +164,7 @@
 #                       files and the guide guard are written where the project never had
 #                       them, the guard executable; .claude/settings.json
 #                       gains idleCompaction false, the SessionStart compact entry,
-#                       Edit(/how-to/**) and the guide guard's PreToolUse entry, each once, and
+#                       the guide's six Edit(/how-to/…) denies in place of Edit(/how-to/**) (D98) and the guide guard's PreToolUse entry, each once, and
 #                       its data-root guard entries keep their count, since no lane offers it;
 #                       over syntek-author, the fourteen keep syntek-author's bytes (D81, D84);
 #                       and, in both, the crossing update's output holds media's crossing report
@@ -838,7 +838,7 @@ rel_howto_problems() { # $1 = project, $2 = file list before the update, $3 = st
 }
 
 # Check 24, where the update crosses v0.6.0: the settings file's offers (D81, D84). Prints one
-# problem per line: idleCompaction not false; the SessionStart compact entry, Edit(/how-to/**)
+# problem per line: idleCompaction not false; the SessionStart compact entry, each of the guide's six denies (D98)
 # or the guide guard's PreToolUse entry not there exactly once; the data-root guard's entries
 # changed in number.
 rel_settings_problems() { # $1 = settings.json before the update, $2 = after
@@ -859,9 +859,14 @@ if a.get("idleCompaction", "absent") is not False:
 n = sum(1 for e in (a.get("hooks") or {}).get("SessionStart") or [] if e.get("matcher") == "compact" and "pre-compact-handoff.sh" in json.dumps(e))
 if n != 1:
     out.append(f"the SessionStart compact entry stands {n} times, not once")
-n = ((a.get("permissions") or {}).get("deny") or []).count("Edit(/how-to/**)")
-if n != 1:
-    out.append(f"Edit(/how-to/**) is denied {n} times, not once")
+# D98 (syntek-author D62): the guide's old single deny is swapped for six, each once.
+deny = (a.get("permissions") or {}).get("deny") or []
+if "Edit(/how-to/**)" in deny:
+    out.append(f"Edit(/how-to/**) is still denied {deny.count('Edit(/how-to/**)')} times: the update swaps it for the six")
+for rule in ("Edit(/how-to/*.md)", "Edit(/how-to/docs/**)", "Edit(/how-to/src/*.md)", "Edit(/how-to/src/TEMPLATE-GUIDE/**)",
+             "Edit(/how-to/workflows/*.md)", "Edit(/how-to/workflows/syntek-*/**)"):
+    if deny.count(rule) != 1:
+        out.append(f"{rule} is denied {deny.count(rule)} times, not once")
 n = entries(a, "PreToolUse", "how-to-read-only.sh")
 if n != 1:
     out.append(f"the guide guard's PreToolUse entry stands {n} times, not once")
@@ -1673,7 +1678,7 @@ self_test() {
   probe "check 24 fires when media's update changes syntek-author's how-to bytes (D84)" "check 24 — [author-nonfiction] (over-author, v0.4.6 to v0.5.0) under how-to/: how-to/CONTEXT.md lost syntek-author's bytes"
   REL_HOWTO[over-author]=""
   printf '{"permissions": {"deny": []}, "hooks": {"PreToolUse": [{"matcher": "Edit", "hooks": [{"type": "command", "command": "x/.claude/syntek-media-dataroot.py guard"}]}]}}\n' > "$sb"
-  local good='{"idleCompaction": false, "permissions": {"deny": ["Edit(/how-to/**)"]}, "hooks": {"SessionStart": [{"matcher": "compact", "hooks": [{"type": "command", "command": "x/.claude/hooks/pre-compact-handoff.sh compacted"}]}], "PreToolUse": [{"matcher": "Edit", "hooks": [{"type": "command", "command": "x/.claude/syntek-media-dataroot.py guard"}]}, {"matcher": "Edit", "hooks": [{"type": "command", "command": "x/.claude/hooks/how-to-read-only.sh"}]}]}}'
+  local good='{"idleCompaction": false, "permissions": {"deny": ["Edit(/how-to/*.md)", "Edit(/how-to/docs/**)", "Edit(/how-to/src/*.md)", "Edit(/how-to/src/TEMPLATE-GUIDE/**)", "Edit(/how-to/workflows/*.md)", "Edit(/how-to/workflows/syntek-*/**)"]}, "hooks": {"SessionStart": [{"matcher": "compact", "hooks": [{"type": "command", "command": "x/.claude/hooks/pre-compact-handoff.sh compacted"}]}], "PreToolUse": [{"matcher": "Edit", "hooks": [{"type": "command", "command": "x/.claude/syntek-media-dataroot.py guard"}]}, {"matcher": "Edit", "hooks": [{"type": "command", "command": "x/.claude/hooks/how-to-read-only.sh"}]}]}}'
   printf '%s\n' "$good" > "$sa"; REL_SETTINGS[standalone]="$(rel_settings_problems "$sb" "$sa")"
   probe_clean "check 24's settings assertions are quiet where the update offered each entry once"
   rset() { python3 -I -c "import json,sys; d=json.loads(sys.argv[1]); $1; open(sys.argv[2], 'w').write(json.dumps(d))" "$good" "$sa"; REL_SETTINGS[standalone]="$(rel_settings_problems "$sb" "$sa")"; }
@@ -1681,8 +1686,10 @@ self_test() {
   probe "check 24 fires when the update leaves idleCompaction on (D81)" "in .claude/settings.json: idleCompaction is true, not false"
   rset 'd["hooks"]["SessionStart"] = []'
   probe "check 24 fires when the update does not add the SessionStart compact entry (D81)" "in .claude/settings.json: the SessionStart compact entry stands 0 times"
-  rset 'd["permissions"]["deny"] *= 2'
-  probe "check 24 fires when the guide's deny stands twice (D84)" "in .claude/settings.json: Edit(/how-to/**) is denied 2 times"
+  rset 'd["permissions"]["deny"].append(d["permissions"]["deny"][0])'
+  probe "check 24 fires when the guide's denies stand twice (D84, D98)" "in .claude/settings.json: Edit(/how-to/*.md) is denied 2 times"
+  rset 'd["permissions"]["deny"].append("Edit(/how-to/**)")'
+  probe "check 24 fires when the update leaves the guide's old single deny (D98)" "in .claude/settings.json: Edit(/how-to/**) is still denied 1 times"
   rset 'd["hooks"]["PreToolUse"].pop()'
   probe "check 24 fires when the update does not add the guide guard's entry (D84)" "in .claude/settings.json: the guide guard's PreToolUse entry stands 0 times"
   rset 'd["hooks"]["PreToolUse"].append(d["hooks"]["PreToolUse"][0])'
@@ -1698,6 +1705,15 @@ self_test() {
   printf '{"model": "sonnet", "permissions": {"deny": ["Edit(/how-to/**)"]}}\n' > "$rprj/.claude/settings.json"
   REL_TOUCHED[over-author]="$(rel_untouch_settings "$rprj" "$sb" ".claude/settings.json")"
   probe "check 24 fires when media's update changes syntek-author's settings beyond an offered entry (D81)" "changed what syntek-author's copy wrote: .claude/settings.json"
+  # D98 (syntek-author D62): the refresh data's supersedes swap of the guide's old deny is an offer too.
+  printf '{"format": 1, "template": "syntek-media", "settings": {"permissions": {"deny": []}, "supersedes": %s}}\n' "$SM_REFRESH_SUPERSEDES" > "$REL_REPO/$SM_REFRESH_DATA"
+  printf '{"model": "opus", "permissions": {"deny": ["AskUserQuestion", "Edit(/how-to/**)", "Edit(build/**)"]}}\n' > "$sb"
+  printf '{"model": "opus", "permissions": {"deny": ["AskUserQuestion", %s, "Edit(build/**)"]}}\n' "$(python3 -I -c 'import json,sys; print(", ".join(json.dumps(r) for r in json.loads(sys.argv[1])[0]["new"]))' "$SM_REFRESH_SUPERSEDES")" > "$rprj/.claude/settings.json"
+  REL_TOUCHED[over-author]="$(rel_untouch_settings "$rprj" "$sb" ".claude/settings.json")"
+  probe_clean "over syntek-author, the guide deny's swap in place for the six is not a touch (D98)"
+  printf '{"model": "opus", "permissions": {"deny": ["AskUserQuestion", "Edit(build/**)", "Edit(/how-to/*.md)"]}}\n' > "$rprj/.claude/settings.json"
+  REL_TOUCHED[over-author]="$(rel_untouch_settings "$rprj" "$sb" ".claude/settings.json")"
+  probe "check 24 fires when the guide's old deny goes but its six are not put where it stood (D98)" "changed what syntek-author's copy wrote: .claude/settings.json"
   REL_TOUCHED[over-author]=""; REL_REPO="$rr"
   # The crossing report and the update report (D84, D81), on update logs written here.
   local ru="$tmp/rel-update.log" ra="$tmp/rel-again.log" rgood

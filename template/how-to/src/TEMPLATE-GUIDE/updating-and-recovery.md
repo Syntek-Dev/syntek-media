@@ -57,7 +57,7 @@ Seeds, the files a template writes once for you to fill in, are never overwritte
 A seed you delete comes back as a fresh copy on the next update of the template that seeds it.
 Copy-only files, such as the settings files of the clients other than Claude Code, are written only by a copy, where they are missing, and never by an update.
 One file can be a seed in one template and copy-only in another, `.claude/settings.json` among them; each template's rules say which.
-An update changes a copy-only file only to add, once, the settings entries and MCP servers described below.
+An update changes a copy-only file only to add, once, the settings entries and MCP servers described below, and to make the one replacement described there.
 Shared files, which the project's rules call family-shared, are the ones every template of the family ships byte for byte, such as the working-practice skills and hooks and the guide's shared files.
 Outside the guide, an update replaces a shared file only while it still holds a version that template wrote here.
 It also adds a shared file the project has never had.
@@ -66,11 +66,15 @@ The user guide in `how-to/` is read-only, and the update treats it differently.
 After everything else, the update puts the template's text back on any file of the guide that differs, your edits and deletions included, and lists each one.
 What you had stays in Git, and the report gives the command that shows it.
 It never touches a file there that no template ships, and never writes over another template's version while it stands unchanged.
-So read the guide, and never edit it: only an update, its recovery and the commands its report prints change a file there.
-To work differently from the guide, record the difference where the project's rules in `.claude/rules/` say a departure from the guide is recorded.
+It never restores, writes or lists anything in `how-to/src/project/` or `how-to/workflows/local/`, which are yours.
+Their two pairs are shared files, refreshed only while you have not changed them.
+So read the guide, and never edit the templates' files there: only an update, its recovery and the commands its report prints change one.
+To work differently from the guide, record the difference where the project's rules in `.claude/rules/` say a departure from the guide is recorded, or keep a chapter or procedure of your own in those two folders.
 The update also adds to `.claude/settings.json` each hook and permission rule the template lists, and adds the two MCP servers to `.mcp.json` and to the settings file of each client your answers name (OpenCode's and Gemini CLI's once they hold the ask rules the permissions script writes).
 It also adds each top-level setting the template lists, such as `"idleCompaction": false`, where your file has no such key, and keeps a value you set yourself, saying so once.
 Each is added once, and never added back after you remove it.
+There is one replacement: where your file holds the guide's old single deny, `Edit(/how-to/**)`, and no allow rule of yours opens `how-to/`, the update puts six narrower denies in its place, which leave your two folders open.
+Where an allow of yours opens `how-to/`, or you had removed the old deny, it changes nothing and says so once in the report.
 Your own work is never a template file, and no update writes over it.
 
 ## Reading the report

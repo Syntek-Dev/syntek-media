@@ -36,13 +36,13 @@ that should stay private.
   reporting, never in a public issue, discussion or pull request.
 - **Reproduce without spending.** No ElevenLabs tool is called and no credit spent to show a
   fault; a stopped update is never run again here, only by its recovery procedure.
-- **Never edit under `how-to/`**, even to show a fix: Claude Code's deny in
-  `.claude/settings.json` and the guide guard `.claude/hooks/how-to-read-only.sh` refuse it, and
-  the next update puts it back (`.claude/rules/syntek-media/06-global-rules.md` Section 3). A
-  departure while the fault stands is recorded in syntek-author's project settings file,
-  00-project.md, under Overrides or Workflow aliases, where that file is present, and otherwise
-  in `.claude/CLAUDE.md` under the heading 'Project-specific rules'
-  (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10).
+- **Never edit a template's file under `how-to/`**, even to show a fix: Claude Code's denies in
+  `.claude/settings.json` and the guide guard `.claude/hooks/how-to-read-only.sh` refuse it, and the
+  next update puts it back (`.claude/rules/syntek-media/06-global-rules.md` Section 3). A departure
+  while the fault stands is recorded in syntek-author's project settings file, 00-project.md, under
+  Overrides or Workflow aliases, where that file is present, and otherwise in `.claude/CLAUDE.md`
+  under the heading 'Project-specific rules' (`.claude/rules/syntek-media/01-layout-and-routing.md`
+  Section 10).
 
 ## Output & naming
 

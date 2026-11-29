@@ -27,8 +27,12 @@
     "how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md",
     "how-to/src/TEMPLATE-GUIDE/the-data-root.md",
     "how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md",
+    "how-to/src/project/CLAUDE.md",
+    "how-to/src/project/CONTEXT.md",
     "how-to/workflows/CLAUDE.md",
-    "how-to/workflows/CONTEXT.md"
+    "how-to/workflows/CONTEXT.md",
+    "how-to/workflows/local/CLAUDE.md",
+    "how-to/workflows/local/CONTEXT.md"
   ],
   "restore": [
     "how-to"
@@ -101,7 +105,12 @@
         "AskUserQuestion",
         "Edit(**/generated/**)",
         "Edit(**/renders/**)",
-        "Edit(/how-to/**)",
+        "Edit(/how-to/*.md)",
+        "Edit(/how-to/docs/**)",
+        "Edit(/how-to/src/*.md)",
+        "Edit(/how-to/src/TEMPLATE-GUIDE/**)",
+        "Edit(/how-to/workflows/*.md)",
+        "Edit(/how-to/workflows/syntek-*/**)",
         "mcp__code-review-graph__embed_graph_tool"
       ],
       "ask": [
@@ -116,7 +125,21 @@
         "mcp__code-review-graph__apply_refactor_tool",
         "mcp__code-review-graph__generate_wiki_tool"
       ]
-    }
+    },
+    "supersedes": [
+      {
+        "key": "permissions.deny",
+        "old": "Edit(/how-to/**)",
+        "new": [
+          "Edit(/how-to/*.md)",
+          "Edit(/how-to/docs/**)",
+          "Edit(/how-to/src/*.md)",
+          "Edit(/how-to/src/TEMPLATE-GUIDE/**)",
+          "Edit(/how-to/workflows/*.md)",
+          "Edit(/how-to/workflows/syntek-*/**)"
+        ]
+      }
+    ]
   },
   "mcp": {
     "servers": [

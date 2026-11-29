@@ -54,7 +54,11 @@ never writes the index: a restored file Copier had marked as a conflict still ne
 which the report says. The report lists each file restored, with the commands that show what
 the project had, which HEAD and refs/<name>/yours keep. A copy (baseline) restores nothing;
 SYNTEK_UPDATE_REPORT=off and a render that failed restore nothing, and the next full update
-does. An error in the restore is one line; the report and the record still follow.
+does. An error in the restore is one line; the report and the record still follow. The owner's
+two folders inside the guide, how-to/src/project and how-to/workflows/local (OWNER_FOLDERS,
+below), are never read, written or listed by the restore, the pair shipped in each included
+(a copy-only shared file, which only the refresh keeps current), in any letter case; a .rej
+beside a file there is the owner's, so the report gives the command that takes their lines.
 
 A record the project never committed counts as not made. Where the tip record's version and
 answers are not the ones HEAD's answers file names (an update discarded with git reset --hard
@@ -117,7 +121,21 @@ an entry is never added; where the file is read and lacks it, one line names it,
 owner's file, in its own indentation and line endings; the file is written only when
 something is added; a file that is not plain JSON is reported and left alone; if the result
 would not parse to exactly the planned settings, the file is rewritten as JSON in its own key
-order and indentation, and the report line says so. Never removed, reordered or weakened.
+order and indentation, and the report line says so. Never removed, reordered or weakened, with
+one exception, the first: a rule the data lists under "supersedes". It is offered once,
+where the new render holds every new rule and not the old one. Where the owner's list holds the
+old rule and no allow rule of the owner's for Edit, Write, MultiEdit or NotebookEdit names the
+old rule's folder (the first segment of its path) as a segment of its own path, in any letter
+case (a bare Edit or a glob such as Edit(**) does not count), the new rules the list lacks are
+put where the old one stood, in the owner's text, indentation and line endings, the old one is
+removed, and one line says so ('replaced in'). Where such an allow names the folder, or the old
+rule is absent although it was offered or a committed version held it (the owner removed it),
+and no new rule is there, nothing changes, one line says so once, and the new rules are
+recorded as offered, never added. Where the old rule is absent and a new one is there (another
+template of the family swapped first, or a rerun), or it was never offered (a project from
+before the old rule), nothing is said: the new rules are offered as ordinary entries. The swap
+names no template and is recorded ('settings: supersede <kind> <rule>'), so whichever template
+runs first makes it and a project holding two ends with one copy of the new rules.
 
 MCP servers. Each server the data file's "mcp" lists is offered once to each listed file,
 with the value the new render's file holds at that file's key path, by baseline and by
@@ -174,7 +192,9 @@ but its format is shared by every template of the family:
    "restore": ["<project folder, no . or .. part>", ...],
    "settings": {"<top-level key>": <true, false, a number or a string>, ...,
                 "hooks": {"<event>": [<entry exactly as settings.json holds it>, ...]},
-                "permissions": {"deny": ["<rule>", ...], "ask": ["<rule>", ...]}},
+                "permissions": {"deny": ["<rule>", ...], "ask": ["<rule>", ...]},
+                "supersedes": [{"key": "permissions.deny" or "permissions.ask",
+                                "old": "<rule>", "new": ["<rule>", ...]}, ...]},
    "mcp": {"servers": ["<name, [A-Za-z0-9_-]+>", ...],
            "files": {"<project path, no ..>": ["<key>", ...], ...}}}
 A hook entry counts as present when an entry of the same event and matcher already runs every
@@ -182,9 +202,12 @@ hook script it names; a rule, when the same list already holds it; a top-level k
 owner's file holds the key at all (any value: one other than the template's is reported, once).
 A record that lists no top-level value (written by an older script) leaves it to the committed
 history, as where there is no record.
-Every key of "settings" but hooks and permissions is a top-level value (an object, a list or
-null there is ignored); a script older than this format reads only hooks and permissions, so it
-ignores the top-level values and offers nothing for them.
+Every key of "settings" but hooks, permissions and supersedes is a top-level value (an object,
+a list or null there is ignored); a script older than this format reads only hooks and
+permissions, so it ignores the top-level values and offers nothing for them. A malformed
+"supersedes" entry gives one line and replaces nothing; the rest of the run goes on. A script
+older than "supersedes" ignores it and offers the new rules as additions, so the old rule stays
+until a newer script removes it (the new rules already there, nothing is inserted).
 "mcp" sits beside "settings", never inside it, and is optional. Its "files" maps each path to
 the key path that holds the servers there; a path ending .toml is TOML, every other is JSON.
 The values are read from the new render, never from the data file. A malformed "mcp" gives one
@@ -1009,6 +1032,23 @@ def unread_reason(unread):
                 'that template' if one else 'each of them', 'its' if one else 'their'))
 
 
+# The owner's folders inside a read-only guide: the project's own chapters and procedures. The
+# restore never reads, writes or lists a path under either (the pair shipped there included,
+# which only the refresh keeps current), and a .rej beside a file there is the owner's.
+OWNER_FOLDERS = ('how-to/src/project', 'how-to/workflows/local')
+
+
+def owners_folder(p):
+    """True where p lies in (or is) one of OWNER_FOLDERS, in any letter case."""
+    f = p.casefold()
+    return any(f == k or f.startswith(k + '/') for k in OWNER_FOLDERS)
+
+
+def restorable(p, dirs):
+    """True where p lies under a listed restore folder and outside every owner's folder."""
+    return any(p == d or p.startswith(d + '/') for d in dirs) and not owners_folder(p)
+
+
 def restore(dirs, shared, N, H, own, others, unread, root, write=True):
     """Put the new render's bytes back on every regular file it holds under dirs whose project
     copy differs. shared: the paths the data lists under "refresh", which another template
@@ -1020,10 +1060,10 @@ def restore(dirs, shared, N, H, own, others, unread, root, write=True):
     is the owner's edit and is put back. Left, with a reason: those, a link or a path beyond
     one, a path outside the project and a path that is not a regular file. Skipped silently: a
     git-ignored path (never read; the report lists one the template changed as not compared).
-    Never a path N lacks; never the index.
+    Never a path N lacks, nor one under OWNER_FOLDERS (not even listed); never the index.
     Returns (restored, missing, left, failed): missing, the restored paths that were absent;
     left as (path, reason); failed as 'path (reason)'."""
-    under = lambda p: any(p == d or p.startswith(d + '/') for d in dirs)
+    under = lambda p: restorable(p, dirs)
     restored, missing, left, failed, plain = [], set(), [], [], []
     for p in sorted(p for p, (mode, _) in N.items() if under(p) and mode in ('100644', '100755')):
         if beyond_link(p) or os.path.islink(p) or not inside(os.path.dirname(p) or '.', root):
@@ -1124,6 +1164,8 @@ def entry_id(item):
         _, event, entry = item
         what = ','.join(sorted(hook_scripts(entry))) or json.dumps(entry.get('hooks'), sort_keys=True)
         return 'hook %s %s %s' % (event, json.dumps(entry.get('matcher', '')), what)
+    if item[0] == 'supersede':
+        return 'supersede %s %s' % (item[1], item[2])
     return '%s %s' % (item[0], item[1])
 
 
@@ -1155,7 +1197,142 @@ def committed_ids(items):
 def present(settings, item):
     if item[0] == 'setting':
         return isinstance(settings, dict) and item[1] in settings
+    if item[0] == 'supersede':
+        rules = rules_at(settings, item[1])
+        return rules is not None and item[2] not in rules and all(w in rules for w in item[3])
     return has_hook(settings, item[1], item[2]) if item[0] == 'hook' else has_rule(settings, item[0], item[1])
+
+
+# ── A rule the data replaces ("supersedes") ──────────────────────────────────
+# The one exception to 'never removed': where the owner's list holds exactly the old rule and
+# no allow of the owner's opens the folder it names, the new rules it lacks go where it stood
+# and it goes. Otherwise nothing changes, one line says so once, and the new rules are only
+# recorded. Whichever template of the family runs first makes the swap; the other finds the
+# new rules there and says nothing.
+
+FILE_TOOL_RULE = re.compile(r'(Edit|Write|MultiEdit|NotebookEdit)\((.+)\)')
+SUPERSEDE_KEYS = ('permissions.deny', 'permissions.ask')
+
+
+def rules_at(settings, kind):
+    """The owner's own list of kind rules (deny or ask), or None where there is none."""
+    perms = settings.get('permissions') if isinstance(settings, dict) else None
+    rules = perms.get(kind) if isinstance(perms, dict) else None
+    return rules if isinstance(rules, list) else None
+
+
+def supersede_entries(want):
+    """The well-formed entries of the data's "supersedes", as (kind, old, new tuple), and
+    whether any entry was malformed (then one line says so, and the rest of the run goes on)."""
+    raw = want.get('supersedes') if isinstance(want, dict) else None
+    if raw is None:
+        return [], False
+    if not isinstance(raw, list):
+        return [], True
+    out, bad = [], False
+    for e in raw:
+        ok = (isinstance(e, dict) and e.get('key') in SUPERSEDE_KEYS and isinstance(e.get('old'), str)
+              and isinstance(e.get('new'), list) and e['new'] and all(isinstance(w, str) for w in e['new'])
+              and e['old'] not in e['new'])
+        if ok:
+            out.append((e['key'].split('.', 1)[1], e['old'], tuple(dict.fromkeys(e['new']))))
+        else:
+            bad = True
+    return out, bad
+
+
+def _strip_spec(spec):
+    while spec.startswith(('./', '/')):
+        spec = spec[2:] if spec.startswith('./') else spec[1:]
+    return spec
+
+
+def rule_folder(rule):
+    """The first path segment a file-tool rule names (Edit(/how-to/**) → 'how-to'), or None."""
+    m = FILE_TOOL_RULE.fullmatch(rule) if isinstance(rule, str) else None
+    seg = _strip_spec(m.group(2)).split('/')[0] if m else ''
+    return seg if seg and not any(c in seg for c in '*?[') else None
+
+
+def _opens(spec, folder):
+    """True where a file-tool rule's path names folder, in any letter case, as the project's
+    top-level folder: its first segment once a leading '/' or './' is stripped, or a segment
+    with only '**' before it (Edit(**/how-to/**)). A path from the file system's root
+    (Edit(//abs/proj/how-to/**)) or the home folder (Edit(~/proj/how-to/x.md)) cannot be placed
+    against the project's root, so any segment there counts."""
+    want = folder.casefold()
+    if spec.startswith(('//', '~/')):
+        return any(seg.casefold() == want for seg in spec.split('/'))
+    for seg in _strip_spec(spec).split('/'):
+        if seg.casefold() == want:
+            return True
+        if seg != '**':
+            return False
+    return False
+
+
+def allow_opener(settings, folder):
+    """The first allow rule of a file tool whose path opens folder (see _opens: Edit(how-to/**),
+    Edit(./How-To/x.md), Edit(**/how-to/**)); a folder of that name deeper in the project
+    (Edit(src/how-to/x.md)), a bare Edit and a glob such as Edit(**) do not count: a deny
+    outweighs them, so they never opened the folder."""
+    if not folder:
+        return None
+    perms = settings.get('permissions') if isinstance(settings, dict) else None
+    allows = perms.get('allow') if isinstance(perms, dict) else None
+    for rule in (allows if isinstance(allows, list) else []):
+        m = FILE_TOOL_RULE.fullmatch(rule) if isinstance(rule, str) else None
+        if m and _opens(m.group(2), folder):
+            return rule
+    return None
+
+
+def supersede_case(settings, item, offered):
+    """What the owner's settings ask for one supersede item: 'done' (the old rule gone, every
+    new one there), 'swap', 'allowed' (an allow of the owner's opens the old rule's folder: kept),
+    'declined' (the old rule gone, offered or held by a committed version, and only some new
+    ones there: another template swapped and the owner removed the rest, which stay out,
+    recorded, and nothing is said), 'partial' (the old rule gone, never offered or committed,
+    and some new one there: the rest are ordinary offers), 'removed' (the owner removed the old
+    rule: it was offered or a committed version held it) or 'none' (it was never there).
+    Returns (case, the opening allow rule or None)."""
+    _, kind, old, new = item
+    rules = rules_at(settings, kind) or []
+    if present(settings, item):
+        return 'done', None
+    if old in rules:
+        opener = allow_opener(settings, rule_folder(old))
+        return ('allowed', opener) if opener else ('swap', None)
+    had = '%s %s' % (kind, old) in (offered or ()) or bool(committed_ids([(kind, old)]))
+    if any(w in rules for w in new):
+        return ('declined' if had else 'partial'), None
+    if had:
+        return 'removed', None
+    return 'none', None
+
+
+def swapped(rules, old, missing):
+    """The list with missing put where the first old stood and every old removed."""
+    at = rules.index(old)
+    return rules[:at] + list(missing) + [r for r in rules[at + 1:] if r != old]
+
+
+def supersede_line(case, item, opener=None, missing=(), how=''):
+    _, kind, old, new = item
+    named = lambda rules: '; '.join('%s %s' % (kind, w) for w in rules)
+    if case == 'swap':
+        had = [w for w in new if w not in missing]
+        if not missing:
+            return '▸ replaced in %s%s: %s %s removed, since it already held what replaces it: %s' % (
+                SETTINGS, how, kind, old, named(new))
+        return '▸ replaced in %s%s: %s %s by %s%s' % (SETTINGS, how, kind, old, named(missing),
+                                                     ' (it already held %s)' % named(had) if had else '')
+    if case == 'allowed':
+        return ('▸ kept %s %s in %s, because an allow of yours opens %s (%s): this version %s %s in its place, '
+                'which were not added; to take them, replace it by hand.' % (
+                    kind, old, SETTINGS, rule_folder(old), opener, 'asks for' if kind == 'ask' else 'denies',
+                    '; '.join(new)))
+    return '▸ not added to %s, because you removed %s %s, which they replace: %s' % (SETTINGS, kind, old, named(new))
 
 
 # ── Adding to settings.json, the owner's text kept ──────────────────────────
@@ -1268,6 +1445,51 @@ def _add_text(s, path, value, unit, nl):
     return _insert(s, node, lambda base, u: _dump(item, base, u, nl), unit, nl)
 
 
+def _swap_text(s, path, old, missing, nl):
+    """In the list at path, put missing where the first element equal to old stood, joined by
+    the separator before that element (or after it, or the list's own), and remove every other
+    element equal to old with the separator before it; every other byte is unchanged."""
+    root, end = _span(s, 0)
+    if s[_WS.match(s, end).end():].strip():
+        raise ValueError('text after the JSON value')
+    node = root
+    for depth, key in enumerate(path):
+        node = _member(node, key) if node['t'] == '{' else None
+        if node is None:
+            raise ValueError('nothing at ' + '.'.join(path[:depth + 1]))
+    if node['t'] != '[':
+        raise ValueError('not a list at ' + '.'.join(path))
+    els = node['items']
+    vals = [json.loads(s[e['s']:e['e']]) for e in els]
+    if old not in vals:
+        raise ValueError('the rule is not there')
+    at = vals.index(old)
+    gone = {k for k, v in enumerate(vals) if v == old and (k != at or not missing)}
+    if len(gone) == len(els):
+        return s[:node['s'] + 1] + s[node['e'] - 1:]
+    first = min(k for k in range(len(els)) if k not in gone)
+    edits = []   # (start, end, text), applied from the end
+    if missing:
+        lead = s[node['s'] + 1:els[0]['s']]
+        if at > 0:
+            sep = s[els[at - 1]['e']:els[at]['s']]
+        elif len(els) > 1:
+            sep = s[els[0]['e']:els[1]['s']]
+        elif '\n' in lead:
+            sep = ',' + nl + lead[lead.rfind('\n') + 1:]
+        else:
+            sep = ', '
+        edits.append((els[at]['s'], els[at]['e'], sep.join(json.dumps(w, ensure_ascii=False) for w in missing)))
+    for k in gone:
+        if k < first:   # before every kept element: it goes with the separator after it
+            edits.append((els[k]['s'], els[k + 1]['s'], ''))
+        else:
+            edits.append((els[k - 1]['e'], els[k]['e'], ''))
+    for a, b, t in sorted(edits, reverse=True):
+        s = s[:a] + t + s[b:]
+    return s
+
+
 def _add_obj(obj, path, value):
     """A null on the path counts as absent (the text insertion then fails, and the file is
     rewritten as JSON, reported)."""
@@ -1281,6 +1503,17 @@ def _add_obj(obj, path, value):
 
 
 def settings_merge(data, N, offered, skip):
+    """Add the settings entries the template offers and this project was never offered, and
+    replace a rule the data lists under "supersedes" (see _merge_settings)."""
+    _, bad = supersede_entries((data or {}).get('settings') if isinstance(data, dict) else None)
+    lines, ids = _merge_settings(data, N, offered, skip)
+    if bad:
+        lines = ['▸ %s lists "supersedes" in a form this script does not read, so no rule was replaced by '
+                 'that entry.' % REFRESH_DATA] + lines
+    return lines, ids
+
+
+def _merge_settings(data, N, offered, skip):
     """Add the settings entries the template offers and this project was never offered.
 
     data: the template's family-refresh.json; N: the new render; offered: the ids recorded as
@@ -1298,6 +1531,9 @@ def settings_merge(data, N, offered, skip):
               if has_rule(new, kind, rule)]
     items += [('setting', key, value) for key, value in sorted(want.items()) if key not in ('hooks', 'permissions')
               and is_scalar(value) and isinstance(new, dict) and key in new and same(new[key], value)]
+    # A rule replaced: offered only where the new render holds every new rule and not the old one.
+    items += [('supersede', kind, old, rules) for kind, old, rules in supersede_entries(want)[0]
+              if not has_rule(new, kind, old) and all(has_rule(new, kind, w) for w in rules)]
     seen = set(offered) if offered is not None else committed_ids(items)
     if offered is not None and not any(x.startswith('setting ') for x in offered):
         # A record written by a script older than top-level values never lists them: the
@@ -1320,6 +1556,7 @@ def settings_merge(data, N, offered, skip):
         # Never read (its ignore rule may guard a credential): one line names the entries to add
         # by hand, and none is recorded, so they are offered again.
         hand = [i for i in pending if entry_id(i) not in held]
+        hand = [i for i in hand if entry_id(i) not in replaced_ids(hand)]
         return (['▸ %s %s, so it was not read and these entries were not added (add them by hand; they are '
                  'offered again by the next update): %s' % (
                      SETTINGS, 'is ignored by git' if ig else 'could not be checked against the ignore rules',
@@ -1333,7 +1570,7 @@ def settings_merge(data, N, offered, skip):
         if why == 'is a link' and os.path.isfile(SETTINGS) and inside_project(SETTINGS):
             with open(SETTINGS, 'rb') as f:
                 raw = f.read()
-        return settings_unwritable('%s %s' % (SETTINGS, why), pending, raw, seen - history_only, held)
+        return settings_unwritable('%s %s' % (SETTINGS, why), pending, raw, seen - history_only, held, offered)
     with open(SETTINGS, 'rb') as f:
         raw = f.read()
     bom = b'\xef\xbb\xbf' if raw.startswith(b'\xef\xbb\xbf') else b''
@@ -1343,7 +1580,7 @@ def settings_merge(data, N, offered, skip):
     except ValueError:
         cur = None
     if not isinstance(cur, dict):
-        return settings_unwritable('%s is not plain JSON' % SETTINGS, pending, raw, seen - history_only, held)
+        return settings_unwritable('%s is not plain JSON' % SETTINGS, pending, raw, seen - history_only, held, offered)
     # A hook entry is added only beside its script: one the owner removed, or that could not be
     # written, is reported and offered again by the next update; one the history holds aside is
     # named by the history line instead.
@@ -1353,9 +1590,28 @@ def settings_merge(data, N, offered, skip):
     unwired = ['▸ not added to %s, because its script is not in .claude/hooks/ (it is offered again by the next update): %s' % (
         SETTINGS, '; '.join(describe(i) for i in missing))] if missing else []
     plan, added, allowed, refused, kept, gone = json.loads(text), [], [], [], [], []
-    ops = []
+    ops, swaps, suppress, sub_lines = [], [], set(), []
+    # A rule replaced, before any entry is added: the new rules it puts in place are then
+    # present, so the entries below only record them, and the project holds one copy.
+    for i in [i for i in pending if i[0] == 'supersede']:
+        seen.add(entry_id(i))
+        if entry_id(i) in held:
+            continue   # the history held the swap made: recorded, nothing to say
+        case, opener = supersede_case(plan, i, seen | set(offered or ()))
+        if case == 'swap':
+            rules = rules_at(plan, i[1])
+            missing = [w for w in i[3] if w not in rules]
+            plan['permissions'][i[1]] = swapped(rules, i[2], missing)
+            swaps.append((i, missing))
+        elif case in ('allowed', 'removed'):
+            suppress |= {entry_id((i[1], w)) for w in i[3]}
+            sub_lines.append(supersede_line(case, i, opener))
+        elif case == 'declined':
+            suppress |= {entry_id((i[1], w)) for w in i[3]}   # recorded, never added back; silent
     for i in pending:
         seen.add(entry_id(i))
+        if i[0] == 'supersede' or entry_id(i) in suppress:
+            continue   # decided above; a new rule the owner declined is recorded, never added
         if i[0] == 'setting':
             if i[1] in plan:
                 if not same(plan[i[1]], i[2]):
@@ -1393,12 +1649,14 @@ def settings_merge(data, N, offered, skip):
         ops.append((path, value))
         added.append(describe(i))
     lines = []
-    if ops:
+    if ops or swaps:
         unit, nl = _style(text)
         if unit is None and not cur:
             unit = '  '
         out, how = text, ''
         try:
+            for i, missing in swaps:
+                out = _swap_text(out, ['permissions', i[1]], i[2], missing, nl)
             for path, value in ops:
                 out = _add_text(out, path, value, unit, nl)
             if json.loads(out) != plan:
@@ -1409,7 +1667,10 @@ def settings_merge(data, N, offered, skip):
             how = ' (the file was rewritten as JSON, its key order and indentation kept, because the entries could not be inserted into its text)'
         with open(SETTINGS, 'wb') as f:
             f.write(bom + out.encode('utf-8'))
-        lines.append('▸ added to %s%s: %s' % (SETTINGS, how, '; '.join(added)))
+        lines += [supersede_line('swap', i, missing=missing, how=how) for i, missing in swaps]
+        if added:
+            lines.append('▸ added to %s%s: %s' % (SETTINGS, how if not swaps else '', '; '.join(added)))
+    lines += sub_lines
     if allowed:
         lines.append('▸ not added to %s, because you allow it: %s' % (SETTINGS, '; '.join(allowed)))
     if refused:
@@ -1448,7 +1709,13 @@ def inside_project(p):
     return os.path.realpath(p).startswith(root + os.sep)
 
 
-def settings_unwritable(what, pending, raw, seen, held):
+def replaced_ids(items):
+    """The ids of the new rules of every supersede item among items: named by that item's own
+    'replaced by' entry, never as additions of their own."""
+    return {entry_id((i[1], w)) for i in items if i[0] == 'supersede' for w in i[3]}
+
+
+def settings_unwritable(what, pending, raw, seen, held, offered=None):
     """settings.json cannot be written (a link, or not plain JSON). What it holds is read where
     it can be, so the 'add by hand' line names only entries really missing, an owner's other
     top-level value is reported once instead, and an entry the history counts as offered (held)
@@ -1462,8 +1729,25 @@ def settings_unwritable(what, pending, raw, seen, held):
         cur = json.loads(text) if text is not None else None
     except ValueError:
         cur = None
-    seen, lines, hand, gone = set(seen), [], [], []
+    seen, lines, hand, gone, drop = set(seen), [], [], [], set()
+    for i in [i for i in pending if i[0] == 'supersede']:
+        case, opener = supersede_case(cur, i, seen | set(offered or ())) if isinstance(cur, dict) else ('swap', None)
+        if entry_id(i) in held or case in ('done', 'partial', 'none'):
+            seen.add(entry_id(i))   # nothing to replace here; any new rule missing is offered as an entry
+        elif case in ('allowed', 'removed', 'declined'):
+            seen.add(entry_id(i))
+            seen |= {entry_id((i[1], w)) for w in i[3]}
+            drop |= {entry_id((i[1], w)) for w in i[3]}
+            if case != 'declined':
+                lines.append(supersede_line(case, i, opener))
+        else:   # the old rule is there, or the file cannot be read: replace it by hand
+            hand.append(i)
+            drop |= {entry_id((i[1], w)) for w in i[3]}
     for i in pending:
+        if i[0] == 'supersede':
+            continue
+        if entry_id(i) in drop and entry_id(i) in seen:
+            continue
         if isinstance(cur, dict) and present(cur, i):
             seen.add(entry_id(i))
             if i[0] == 'setting' and not same(cur[i[1]], i[2]):
@@ -1488,6 +1772,8 @@ def settings_unwritable(what, pending, raw, seen, held):
             if isinstance(cur, dict):
                 gone.append(i)
             continue
+        if entry_id(i) in drop:
+            continue   # named by the rule it replaces, in the hand line
         hand.append(i)
     if gone:
         lines.append(history_line(SETTINGS, [held_name(i) for i in gone]))
@@ -1503,6 +1789,8 @@ def describe(item):
     if item[0] == 'hook':
         m = item[2].get('matcher')
         return 'the %s%s hook for %s' % (item[1], ' (%s)' % m if m else '', ', '.join(sorted(hook_scripts(item[2]))) or '?')
+    if item[0] == 'supersede':
+        return '%s %s replaced by %s' % (item[1], item[2], ', '.join('%s %s' % (item[1], w) for w in item[3]))
     return '%s %s' % item
 
 
@@ -1541,8 +1829,9 @@ def canon(v):
 
 
 def settings_wrote(lines):
-    """The blob of settings.json where the merge just wrote it, else None."""
-    if not any(re.match(r'▸ added to ', l) for l in lines):
+    """The blob of settings.json where the merge just wrote it (an entry added, or a rule
+    replaced), else None."""
+    if not any(re.match(r'▸ (?:added to|replaced in) ', l) for l in lines):
         return None
     return worktree([SETTINGS]).get(SETTINGS)
 
@@ -2165,7 +2454,7 @@ def body(t, g, unmerged, rej, deleted_unknown, cap):
                                  'take:    git checkout %s -- %s' % (T, q(p))])
     rej_here = [r[:-4] for r in rej if os.path.lexists(r[:-4])]
     rej_gone = [r[:-4] for r in rej if not os.path.lexists(r[:-4])]
-    ro = lambda p: any(p == d or p.startswith(d + '/') for d in g.get('restore_dirs', []))
+    ro = lambda p: restorable(p, g.get('restore_dirs', []))
     section(L, cap, "REJECTED HUNKS: the file holds the template's version; your lines are in <file>.rej",
             rej_here, lambda p: ['compare: git diff %s %s -- %s' % (T, Y, q(p))] + (
                 ['then:    rm -- %s' % q(p + '.rej')]
@@ -3846,6 +4135,232 @@ def allow_probe(check):
                 os.chdir(old)
 
 
+PROBE_OLD = 'Edit(/how-to/**)'
+PROBE_SIX = ['Edit(/how-to/*.md)', 'Edit(/how-to/docs/**)', 'Edit(/how-to/src/*.md)',
+             'Edit(/how-to/src/TEMPLATE-GUIDE/**)', 'Edit(/how-to/workflows/*.md)',
+             'Edit(/how-to/workflows/syntek-*/**)']
+
+
+def supersede_probe(check):
+    """A rule the data replaces: swapped in the owner's text where they hold it, kept where an
+    allow of theirs opens its folder or they removed it, silent where another template (or a
+    rerun) swapped first; one copy of the new rules in a project of two templates."""
+    old, six = PROBE_OLD, PROBE_SIX
+    sup = {'key': 'permissions.deny', 'old': old, 'new': six}
+    data = {'settings': {'permissions': {'deny': ['Edit(build/**)'] + six}, 'supersedes': [sup]}}
+    older = {'settings': {'permissions': {'deny': ['Edit(build/**)'] + six}}}   # a script's data from before
+    rendered = json.dumps({'permissions': {'deny': ['Edit(build/**)'] + six}}, indent=2) + '\n'
+    rec = {'deny Edit(build/**)', 'deny ' + old}   # the record the previous version left
+    sid = 'supersede deny ' + old
+    lf = '{\n  "permissions": {\n    "deny": [\n      "Edit(build/**)",\n      "%s",\n      "Edit(x/**)"\n    ]%s\n  }\n}\n'
+    want_lf = lf % ('",\n      "'.join(six), '%s')
+    crlf = '{\r\n    "permissions": {\r\n        "deny": [\r\n            "Edit(build/**)",\r\n            "%s",\r\n            "Edit(x/**)"\r\n        ]\r\n    }\r\n}'
+
+    def rules(text):
+        return json.loads(text.lstrip('﻿'))['permissions']['deny']
+
+    def case(label, text, offered, body, commits=(), link=False, ignore=False, data_now=data):
+        with tempfile.TemporaryDirectory() as d:
+            old_cwd = os.getcwd()
+            try:
+                os.chdir(d)
+                git('init', '-q')
+                os.makedirs('.claude')
+                for c in commits:
+                    with open(SETTINGS, 'w', encoding='utf-8', newline='') as f:
+                        f.write(c)
+                    git('add', '-A')
+                    git('commit', '-q', '-m', 'owner', env=IDENT)
+                target = SETTINGS
+                if link:
+                    target = 'real-settings.json'
+                    os.symlink('../' + target, SETTINGS)
+                if ignore:
+                    with open('.gitignore', 'w', encoding='utf-8') as f:
+                        f.write('/.claude/settings.json\n')
+                with open(target, 'w', encoding='utf-8', newline='') as f:
+                    f.write(text)
+                sha = git('hash-object', '-w', '--stdin', inp=rendered).strip()
+                N = {SETTINGS: ('100644', sha)}
+                lines, seen = settings_merge(data_now, N, offered, set())
+                after = open(target, encoding='utf-8', newline='').read()
+                body(lines, seen, after, N)
+            except Exception as err:
+                check(False, 'supersede %s: raised %s: %s' % (label, type(err).__name__, err))
+            finally:
+                os.chdir(old_cwd)
+
+    # 1. The old rule held, a multi-line file: the six in its place, one line, recorded; then silent.
+    def one(lines, seen, after, N):
+        check(after == want_lf % '' and len(lines) == 1 and lines[0].startswith('▸ replaced in %s: deny %s by ' % (SETTINGS, old))
+              and sid in seen and all('deny ' + w in seen for w in six) and settings_wrote(lines),
+              'supersede 1: the six go where the old rule stood, in the owner\'s text, one line (%r, %r)' % (lines, after))
+        again, _ = settings_merge(data, N, seen, set())
+        check(not again and open(SETTINGS, encoding='utf-8', newline='').read() == after,
+              'supersede 1: a second run changes nothing and says nothing (%r)' % again)
+    case('1', lf % (old, ''), set(rec), one)
+    # 1b. CRLF and four spaces: kept.
+    def one_b(lines, seen, after, N):
+        check(after == crlf % '",\r\n            "'.join(six) and lines and 'replaced in' in lines[0],
+              'supersede 1b: CRLF line endings and four-space indentation are kept (%r)' % after)
+    case('1b', crlf % old, set(rec), one_b)
+    # 2. Three of the six already there: only the three missing put in, no duplicate.
+    def two(lines, seen, after, N):
+        r = rules(after)
+        check(r == ['Edit(build/**)'] + six[3:] + ['Edit(x/**)'] + six[:3] and 'it already held' in lines[0],
+              'supersede 2: only the missing rules go in, none twice (%r, %r)' % (r, lines))
+    case('2', (lf % (old, '')).replace('"Edit(x/**)"', '"Edit(x/**)",\n      ' + ',\n      '.join(json.dumps(w) for w in six[:3])),
+         set(rec), two)
+    # 3. An allow of the owner's opens how-to/: byte-unchanged, one line, the six recorded; then silent.
+    allowing = '{\n  "permissions": {\n    "allow": ["%s"],\n    "deny": ["%s"]\n  }\n}\n'
+    for allow in ('Edit(how-to/src/project/**)', 'Edit(./How-To/x.md)', 'Write(//abs/proj/how-to/**)',
+                  'Edit(**/how-to/**)'):
+        def three(lines, seen, after, N, allow=allow):
+            check(after == allowing % (allow, old) and len(lines) == 1 and lines[0].startswith('▸ kept deny %s in ' % old)
+                  and allow in lines[0] and sid in seen and all('deny ' + w in seen for w in six) and not settings_wrote(lines),
+                  'supersede 3 %s: an allow that opens the folder keeps the old rule, one line, the six recorded (%r)' % (allow, lines))
+            again, _ = settings_merge(data, N, seen, set())
+            check(not again and open(SETTINGS, encoding='utf-8').read() == after,
+                  'supersede 3 %s: the next run is silent and adds none of the six (%r)' % (allow, again))
+        case('3 ' + allow, allowing % (allow, old), set(rec), three)
+    # 3b. A bare Edit, a ** glob or a how-to/ folder deeper in the project opens nothing: swapped.
+    for allow in ('Edit', 'Edit(**)', 'Edit(**/*.md)', 'Read(how-to/**)', 'Edit(src/how-to/x.md)'):
+        def three_b(lines, seen, after, N, allow=allow):
+            check(rules(after) == six and any('replaced in' in l for l in lines),
+                  'supersede 3b %s: an allow that names no how-to/ segment does not keep the old rule (%r)' % (allow, lines))
+        case('3b ' + allow, allowing % (allow, old), set(rec), three_b)
+    # 4. The owner removed the old rule (the record lists it): nothing added, one line; then silent.
+    gone = '{\n  "permissions": {\n    "deny": ["Edit(build/**)"]\n  }\n}\n'
+    def four(lines, seen, after, N):
+        check(after == gone and len(lines) == 1 and 'because you removed deny %s' % old in lines[0]
+              and sid in seen and all('deny ' + w in seen for w in six),
+              'supersede 4: an old rule the owner removed is not replaced, one line, the six recorded (%r)' % lines)
+        again, _ = settings_merge(data, N, seen, set())
+        check(not again and open(SETTINGS, encoding='utf-8').read() == gone, 'supersede 4: the next run is silent (%r)' % again)
+    case('4', gone, set(rec), four)
+    # 4b. No record: a committed version held the old rule, the owner removed it: the same.
+    def four_b(lines, seen, after, N):
+        check(after == gone and len(lines) == 1 and 'because you removed' in lines[0],
+              'supersede 4b: without a record, the history says the owner removed it (%r)' % lines)
+    case('4b', gone, None, four_b, commits=(lf % (old, ''), gone))
+    # 5. A project from before the old rule: the six offered as ordinary entries.
+    def five(lines, seen, after, N):
+        check(rules(after) == ['Edit(build/**)'] + six and len(lines) == 1 and lines[0].startswith('▸ added to ')
+              and sid in seen, 'supersede 5: a project that never had the old rule gets the six added (%r)' % lines)
+    case('5', gone, {'deny Edit(build/**)'}, five)
+    # 6. Two templates, one file: A swaps, B (its own record) finds the six and says nothing.
+    def six_a(lines, seen, after, N):
+        b_lines, b_seen = settings_merge(data, N, set(rec), set())
+        now = open(SETTINGS, encoding='utf-8').read()
+        check(not b_lines and now == after and all(rules(now).count(w) == 1 for w in six) and sid in b_seen,
+              'supersede 6: the second template finds the swap made and says nothing (%r)' % b_lines)
+        again, _ = settings_merge(data, N, seen, set())
+        check(not again, 'supersede 6: the first template\'s rerun is silent (%r)' % again)
+    case('6', lf % (old, ''), set(rec), six_a)
+    # 6b. B older (it adds the six at the end, the old rule stays), then A: the old rule goes, nothing inserted.
+    def six_b(lines, seen, after, N):
+        check(old in rules(after) and all(rules(after).count(w) == 1 for w in six),
+              'supersede 6b: the older script appends the six and keeps the old rule (%r)' % after)
+        a_lines, a_seen = settings_merge(data, N, set(rec), set())
+        now = open(SETTINGS, encoding='utf-8').read()
+        check(old not in rules(now) and all(rules(now).count(w) == 1 for w in six) and len(a_lines) == 1
+              and 'removed, since it already held' in a_lines[0] and settings_wrote(a_lines),
+              'supersede 6b: the newer script then removes the old rule and inserts nothing (%r, %r)' % (a_lines, now))
+        again, _ = settings_merge(data, N, a_seen, set())
+        check(not again, 'supersede 6b: and is silent next time (%r)' % again)
+    case('6b', lf % (old, ''), set(rec), six_b, data_now=older)
+    # 7. A one-line file stays one line; an old rule listed twice goes twice, six once, no rewrite.
+    def seven(lines, seen, after, N):
+        check('\n' not in after and rules(after) == six and 'rewritten' not in ' '.join(lines),
+              'supersede 7: a one-line file stays on one line (%r)' % after)
+    case('7', '{"permissions":{"deny":["%s"]}}' % old, set(rec), seven)
+    def seven_b(lines, seen, after, N):
+        check(rules(after) == ['Edit(build/**)'] + six + ['Edit(x/**)'] and 'rewritten' not in ' '.join(lines),
+              'supersede 7b: an old rule listed twice is removed both times, the six once (%r)' % after)
+    case('7b', (lf % (old, '')).replace('"Edit(x/**)"', '"Edit(x/**)",\n      "%s"' % old), set(rec), seven_b)
+    # 7c-e. A link, a git-ignored file, a file that is not plain JSON: a hand line, nothing recorded.
+    for label, text, kw, why in (('7c link', lf % (old, ''), {'link': True}, 'is a link'),
+                                 ('7d ignored', lf % (old, ''), {'ignore': True}, 'is ignored by git'),
+                                 ('7e jsonc', '{\n  // mine\n' + lf[2:] % (old, ''), {}, 'not plain JSON')):
+        def hand(lines, seen, after, N, label=label, text=text, why=why):
+            out = ' '.join(lines)
+            check(after == text and why in out and 'deny %s replaced by deny %s' % (old, six[0]) in out
+                  and sid not in seen and 'deny ' + six[0] not in seen and out.count(six[1]) == 1,
+                  'supersede %s: the swap is named once for doing by hand, nothing recorded (%r)' % (label, lines))
+        case(label, text, set(rec), hand, **kw)
+    # 8. A malformed entry: one line, the other entries still added.
+    bad = {'settings': {'permissions': {'deny': ['Edit(build/**)'] + six},
+                        'supersedes': [{'key': 'permissions.allow', 'old': old, 'new': six}]}}
+    def eight(lines, seen, after, N):
+        check(len(lines) == 2 and 'in a form this script does not read' in lines[0] and lines[1].startswith('▸ added to ')
+              and old in rules(after) and all(w in rules(after) for w in six),
+              'supersede 8: a malformed entry gives one line and the rest runs (%r)' % lines)
+    case('8', lf % (old, ''), set(rec), eight, data_now=bad)
+    # 9. No record, the old rule committed: swapped.
+    def nine(lines, seen, after, N):
+        check(rules(after) == ['Edit(build/**)'] + six + ['Edit(x/**)'] and any('replaced in' in l for l in lines),
+              'supersede 9: without a record, a committed old rule is swapped (%r)' % lines)
+    case('9', lf % (old, ''), None, nine, commits=(lf % (old, ''),))
+    # 10. The old rule gone after another template's swap, and the owner removed some of the six
+    # since: none is added back, nothing said, the six recorded (by the record, then the history).
+    some = '{\n  "permissions": {\n    "deny": ["Edit(build/**)", %s]\n  }\n}\n' % ', '.join(json.dumps(w) for w in six[:2])
+    def ten(lines, seen, after, N, label='10'):
+        check(after == some and not lines and sid in seen and all('deny ' + w in seen for w in six),
+              'supersede %s: the six the owner removed after a swap stay out, silently, recorded (%r, %r)' % (label, lines, after))
+        again, _ = settings_merge(data, N, seen, set())
+        check(not again and open(SETTINGS, encoding='utf-8').read() == some, 'supersede %s: the next run is silent (%r)' % (label, again))
+    case('10', some, set(rec), ten)
+    case('10b', some, None, lambda *a: ten(*a, label='10b'), commits=(lf % (old, ''), some))
+    # 11. Mixed separators and indentation: only the old rule's span and a second copy with its
+    # separator change; every other byte stays.
+    mixed = '{"permissions": {"deny": [\n      "Edit(a/**)",   "%s",\n\t"Edit(b/**)" ,"%s",\n  "Edit(c/**)"]}}\n' % (old, old)
+    want_mixed = mixed.replace('"Edit(b/**)" ,"%s"' % old, '"Edit(b/**)"').replace(
+        '"%s"' % old, ',   '.join(json.dumps(w) for w in six))
+    def eleven(lines, seen, after, N):
+        check(after == want_mixed and any('replaced in' in l for l in lines) and 'rewritten' not in ' '.join(lines),
+              'supersede 11: the swap touches only the old rule and its copy, every other byte kept (%r)' % after)
+    case('11', mixed, set(rec), eleven)
+
+
+def owner_folder_probe(check):
+    """The restore never reads, writes or lists a path under the owner's folders of the guide,
+    in any letter case, a link there included; a .rej beside a file there is the owner's."""
+    with tempfile.TemporaryDirectory() as d:
+        old_cwd = os.getcwd()
+        try:
+            os.chdir(d)
+            git('init', '-q')
+            files = {'how-to/x.md': 'guide\n', 'how-to/src/project/CLAUDE.md': 'pair\n',
+                     'how-to/workflows/local/CONTEXT.md': 'pair\n', 'how-to/src/project/ch.md': 'mine\n'}
+            for rel, text in files.items():
+                os.makedirs(os.path.dirname(rel), exist_ok=True)
+                with open(rel, 'w', encoding='utf-8') as f:
+                    f.write(text)
+            git('add', '-A')
+            git('commit', '-q', '-m', 'owner', env=IDENT)
+            H = tree_map('HEAD')
+            N = {p: ('100644', git('hash-object', '-w', '--stdin', inp=t + 'new\n').strip())
+                 for p, t in files.items() if p != 'how-to/src/project/ch.md'}
+            os.remove('how-to/workflows/local/CONTEXT.md')
+            root = os.path.realpath('.')
+            done, missing, left, failed = restore(['how-to'], set(), N, H, {}, {}, [], root, write=True)
+            check(done == ['how-to/x.md'] and not left and not failed
+                  and open('how-to/src/project/CLAUDE.md').read() == 'pair\n'
+                  and not os.path.exists('how-to/workflows/local/CONTEXT.md'),
+                  'owner folders: the restore never writes or lists their pairs, edited or deleted (%r, %r)' % (done, left))
+            os.rename('how-to/src/project', 'elsewhere')
+            os.symlink('../../elsewhere', 'how-to/src/project')
+            done, missing, left, failed = restore(['how-to'], set(), N, H, {}, {}, [], root, write=False)
+            check(not any(p.startswith('how-to/src/project') for p in done + [p for p, _ in left]),
+                  'owner folders: a folder of the owner\'s that is a link is not listed as left (%r)' % left)
+            check(not restorable('how-to/SRC/Project/a.md', ['how-to']) and not restorable('how-to/workflows/local', ['how-to'])
+                  and restorable('how-to/workflows/other/a.md', ['how-to'])
+                  and restorable('how-to/src/projects/a.md', ['how-to']),
+                  'owner folders: judged in any letter case, by whole segments')
+        finally:
+            os.chdir(old_cwd)
+
+
 def self_test():
     """Builds fake renders by hand (no Copier) and runs update and baseline against them."""
     global RENDER
@@ -4796,6 +5311,7 @@ def self_test():
 
         settings_probe(os.path.join(tmp, 'settings'), check)
         for probe in (lambda: mcp_probe(os.path.join(tmp, 'mcp'), check), lambda: allow_probe(check),
+                      lambda: supersede_probe(check), lambda: owner_folder_probe(check),
                       lambda: answers_probe(check), lambda: history_probe(os.path.join(tmp, 'history'), check)):
             try:
                 probe()

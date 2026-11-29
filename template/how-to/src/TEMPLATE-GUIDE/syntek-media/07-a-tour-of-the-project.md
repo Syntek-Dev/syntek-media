@@ -73,14 +73,16 @@ Handoffs between sessions go in `handoffs/`, a folder every template of the fami
 
 ## The guide itself
 
-`how-to/` is the user guide, and it is read-only.
+`how-to/` is the user guide, and it is read-only, but for two folders that are yours.
 Its shared chapters sit in `how-to/src/TEMPLATE-GUIDE/`, and its shared pairs in each folder, the same in every template of the family.
 syntek-media's own chapters, guides and procedures sit only in the folders named `syntek-media` under `how-to/src/TEMPLATE-GUIDE/`, `how-to/docs/` and `how-to/workflows/`.
 A companion template's files sit in folders named for that template.
-Read it, and never edit it: Claude Code's deny in `.claude/settings.json` refuses an edit, the guide guard `.claude/hooks/how-to-read-only.sh` refuses one too, and the next update puts the guide's text back.
+Your own chapters go in `how-to/src/project/`, and your own procedures about the templates in `how-to/workflows/local/`.
+A procedure there with the same slug as a template's procedure, the name after its number, replaces it.
+Read the rest, and never edit it: Claude Code's denies in `.claude/settings.json` refuse an edit, the guide guard `.claude/hooks/how-to-read-only.sh` refuses one too, and the next update puts the guide's text back.
 To work differently from the guide, record it in syntek-author's project settings file, 00-project.md, under Overrides or Workflow aliases, where that file is present.
 Otherwise record it in `.claude/CLAUDE.md` under the heading 'Project-specific rules'.
-Keep your own notes and procedures in a layer's `docs/project/` or `workflows/local/`, never in `how-to/`.
+Keep your own notes and production procedures in a layer's `docs/project/` or `workflows/local/`, and nothing of yours elsewhere in `how-to/`.
 
 ## Binary files and the data root
 
@@ -107,7 +109,7 @@ The renders stay in the ignored output folders above, whatever the answer.
 - `.claude/rules/syntek-media/01-layout-and-routing.md` Section 5: the piece, its folder and the ladder.
 - `.claude/rules/syntek-media/01-layout-and-routing.md` Section 6: the folder pair, and the folders without one.
 - `.claude/rules/syntek-media/01-layout-and-routing.md` Section 10: where a departure from the guide is recorded.
-- `.claude/rules/syntek-media/06-global-rules.md` Section 3: the guide is read-only.
+- `.claude/rules/syntek-media/06-global-rules.md` Section 3: the guide is read-only, but for your two folders.
 - `.claude/rules/syntek-media/06-global-rules.md` Section 12: what Git ignores stays out of the session, and the data root.
 
 ## Next

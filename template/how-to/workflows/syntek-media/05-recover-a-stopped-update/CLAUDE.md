@@ -39,7 +39,7 @@ delivers what an update that never stopped delivers.
 - **Renaming `how-to` is the author's call**, and never touches anything inside it.
 - **A session reruns the update only in the `--defaults` form** step 6 gives, on the author's
   word: the other form needs a terminal, and without one it can leave an .agents link held.
-- **Never edit under `how-to/`**: the update run again puts the guide back
+- **Never edit a template's file under `how-to/`**: the update run again puts the guide back
   (`.claude/rules/syntek-media/06-global-rules.md` Section 3).
 - **Only syntek-media's update.** A stopped syntek-author update follows syntek-author's own
   recovery procedure, where it is present, never this one.

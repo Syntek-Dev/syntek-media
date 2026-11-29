@@ -26,7 +26,7 @@ in `.claude/rules/syntek-media/01-layout-and-routing.md` Section 1, and the rule
 │   ├── rules/syntek-media/ ← the brand brief (01, Section 1) and the template's rules (never edit): at launch, but 04 with the files it covers
 │   └── skills/             ← one folder per skill
 ├── handoffs/               ← session handoffs, one per handed-over session (the pair is shared)
-├── how-to/                 ← the user guide: chapters, guides and procedures (read-only; the shared pairs and chapters are the family's)
+├── how-to/                 ← the user guide: chapters, guides and procedures (read-only but for src/project/ and workflows/local/, yours; the shared pairs and chapters are the family's)
 ├── brand/                  ← LAYER (production): design tokens and layouts, design exports, the spoken voice, platform profiles
 ├── scripts/                ← LAYER (production): one folder per piece (brief, script or transcript, storyboard, shot list)
 ├── production/             ← LAYER (production): source media, voiceover, edit decision lists, cards, timing, scenes, rights, credits<: if 'audiobook' in MEDIA_KINDS :>, audiobooks<: endif :>
@@ -57,7 +57,9 @@ in `.claude/rules/syntek-media/01-layout-and-routing.md` Section 1, and the rule
   `production/src/footage/manifest.toml`; the local mirror beside it is git-ignored.
 - **User guide** — `how-to/`, read-only and put back by every update: the template's chapters,
   guides and step-by-step procedures, media's in folders named syntek-media. It starts at
-  `how-to/src/TEMPLATE-GUIDE/syntek-media/01-overview.md`.
+  `how-to/src/TEMPLATE-GUIDE/syntek-media/01-overview.md`. Its two folders of yours,
+  `how-to/src/project/` for chapters and `how-to/workflows/local/` for procedures, are never put
+  back.
 - **Coding agents** — Claude Code reads `.claude/` natively; every other client this project was
   generated for reaches the same rules, skills and memory through `.claude/syntek-media-agents.md`.
 - **Every folder carries a `CONTEXT.md` and a `CLAUDE.md`**, with the exceptions listed in

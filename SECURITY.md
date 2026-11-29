@@ -70,12 +70,14 @@ repository:
   and `family-update.py`, run last on every update and by the `baseline` task (D81, D84), which
   records each render under `refs/syntek-media/` inside `.git`, refreshes the family files
   `migrations/family-refresh.json` lists, adds that file's settings entries to
-  `.claude/settings.json` and its two MCP servers to the MCP files, once each, and puts back
-  the read-only `how-to/` guide. Any of them touching more than it says.
+  `.claude/settings.json` and its two MCP servers to the MCP files, once each, swaps the guide's old
+  single deny for its six in place, and puts back the read-only `how-to/` guide, never touching
+  the owner's `how-to/src/project/` and `how-to/workflows/local/` (D98). Any of them touching more than it says.
 - **The standalone `.claude/settings.json` seed** (D13): an allow, ask or deny rule that lets
   `media.py voice remix run` or a Scrapling or code-review-graph tool it asks before go ahead
   without the promised prompt, or that allows more than the documentation says (the nine
-  credit-spending ElevenLabs tools are allowed by design, D90); its `Edit(/how-to/**)` deny that keeps the guide read-only (D84); and the
+  credit-spending ElevenLabs tools are allowed by design, D90); its six `Edit(/how-to/…)` denies that keep the guide read-only but for the owner's two folders
+  (D84, D98); and the
   hooks it registers: four handoff entries, the data-root guard and the guide guard (D80, D84).
 - **The session hooks and the two family scripts** (D80): the three `.claude/hooks/*.sh`, which
   Claude Code runs in the owner's sessions, the guide guard `how-to-read-only.sh` among them

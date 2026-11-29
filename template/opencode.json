@@ -127,6 +127,26 @@
     },
     {
       "action": "edit",
+      "resource": "how-to/src/project/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": "how-to/workflows/local/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": "how-to/docs/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "how-to/src/TEMPLATE-GUIDE/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
       "resource": "typeset/src/units/.base/*",
       "effect": "deny"
     },

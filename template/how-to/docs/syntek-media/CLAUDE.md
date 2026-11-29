@@ -44,7 +44,8 @@ send the work to the procedure that carries it out.
   refuses it, and the next update puts the file back
   (`.claude/rules/syntek-media/06-global-rules.md` Section 3).
 - **No `docs/project/` here.** This project's own way of doing one of these practices is a
-  recorded departure, never a copy of the guide.
+  recorded departure, or a procedure of its own in `how-to/workflows/local/`, never a copy of the
+  guide.
 - **A guide explains; the rules decide.** Where a guide and its governing standard differ, follow
   the standard and tell the author.
 - **Commands come from the procedure.** A guide names commands to explain them; run each one from

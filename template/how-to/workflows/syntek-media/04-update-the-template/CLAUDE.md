@@ -25,7 +25,8 @@ the author, and commit it whole.
   `how-to/workflows/syntek-media/05-recover-a-stopped-update/`.
 - **Definition of done:** the update and its answers file are committed on the branch, every
   report entry has been read with the author and acted on as they decided, and nothing under
-  `how-to/` changed except through the update and the commands its report printed.
+  `how-to/` but the author's two folders changed except through the update and the commands its
+  report printed.
 
 ## Guardrails
 
@@ -33,12 +34,12 @@ the author, and commit it whole.
   by its own procedure before this one starts; never the other way round.
 - **Never commit what a stopped update left.** Any error before the report means
   `how-to/workflows/syntek-media/05-recover-a-stopped-update/`.
-- **Never edit under `how-to/`.** The update puts the guide back; a conflict or a `.rej` file
-  there is settled only with the commands the report prints
+- **Never edit a template's file under `how-to/`.** The update puts the guide back; a conflict or a
+  `.rej` file there is settled only with the commands the report prints
   (`.claude/rules/syntek-media/06-global-rules.md` Section 3). A departure is recorded in
-  syntek-author's project settings file, 00-project.md, under Overrides or Workflow aliases,
-  where that file is present, and otherwise in `.claude/CLAUDE.md` under the heading
-  'Project-specific rules' (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10).
+  syntek-author's project settings file, 00-project.md, under Overrides or Workflow aliases, where
+  that file is present, and otherwise in `.claude/CLAUDE.md` under the heading 'Project-specific
+  rules' (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10).
 - **Never edit `.copier-answers.syntek-media.yml` by hand.** An answer changes only through the
   update (`.claude/rules/syntek-media/06-global-rules.md` Section 11), and `BRAND_KIND` never.
 - **The author decides** every answer, every conflict, every `take` and every file put back; a

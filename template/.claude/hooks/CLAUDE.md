@@ -31,9 +31,9 @@ guard against silent compaction and the guard on the user guide keep working.
   0 and prints nothing; `context-threshold-handoff.sh` exits 0 on every input, prints the
   relayed note when there is one, else nothing below 50%, advises once a session from 50% and
   insists from 75%; the header, the settings entry and the `CONTEXT.md` table agree.
-  `how-to-read-only.sh` exits 2 for an edit or write under `how-to/` and 0 for every other path,
-  tool and bad input. On a `python3` older than `PYTHON_MIN`, both hooks that run Python exit 0
-  on every input and print one JSON object, `systemMessage` and
+  `how-to-read-only.sh` exits 2 for an edit or write under `how-to/` outside its two project
+  folders and 0 for every other path, tool and bad input. On a `python3` older than `PYTHON_MIN`,
+  both hooks that run Python exit 0 on every input and print one JSON object, `systemMessage` and
   `hookSpecificOutput.additionalContext` saying it did NOT work and to upgrade, and no permission
   decision; their Python parses as Python 3.8 (`ast.parse(…, feature_version=(3, 8))`).
 
@@ -45,10 +45,11 @@ guard against silent compaction and the guard on the user guide keep working.
 - **`context-threshold-handoff.sh` always exits 0.** A miscounted token must never block a
   prompt; on any doubt (no `python3`, no transcript, no readable record) it prints nothing. On a
   `python3` older than `PYTHON_MIN` it prints the warning JSON on every prompt instead.
-- **Never weaken `how-to-read-only.sh`.** It refuses a file tool's edit or write under
-  `how-to/`; it fails open only on bad input, a missing `python3`, a `python3` older than
-  `PYTHON_MIN` (where it judges nothing and warns on every call) or its own error, never on a
-  path it judged.
+- **Never weaken `how-to-read-only.sh`.** It refuses a file tool's edit or write under `how-to/`
+  outside `how-to/src/project/` and `how-to/workflows/local/`, the owner's, and only where the
+  target as written and as resolved both lie in one, which is no weakening; it fails open only on
+  bad input, a missing `python3`, a `python3` older than `PYTHON_MIN` (where it judges nothing and
+  warns on every call) or its own error, never on a path it judged.
 - **One Python minimum, and loud below it.** Each hook that runs Python sets `PYTHON_MIN` once,
   in its Python, and checks it before anything else; a move to a newer Python changes that line
   and the header. Below it a hook never blocks: it lets the action through, exits 0 and prints

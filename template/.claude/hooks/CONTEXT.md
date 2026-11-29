@@ -7,7 +7,8 @@ guard: `context-threshold-handoff.sh` measures the context window and warns whil
 still room to hand off, and `pre-compact-handoff.sh` blocks the compaction that would follow and,
 once a compaction is stopped or run by hand, sees that you hear of it.
 The third, `how-to-read-only.sh`, stops the session's file tools editing or writing in the user
-guide in `how-to/`, which is read-only (on macOS, Linux and WSL).
+guide in `how-to/`, which is read-only but for the project's own `how-to/src/project/` and
+`how-to/workflows/local/` (on macOS, Linux and WSL).
 Judgement never lives here: a hook can measure, block and remind, but only a skill can do the work.
 
 ## Directory Tree
@@ -17,7 +18,7 @@ Judgement never lives here: a hook can measure, block and remind, but only a ski
 ├── CONTEXT.md                      ← this file (shared)
 ├── CLAUDE.md                       ← operating rules for hooks (shared)
 ├── context-threshold-handoff.sh    ← UserPromptSubmit: advises at 50% of the window, insists at 75% (shared)
-├── how-to-read-only.sh             ← PreToolUse: refuses edits and writes under how-to/ (shared)
+├── how-to-read-only.sh             ← PreToolUse: refuses edits and writes under how-to/, but its two project folders (shared)
 └── pre-compact-handoff.sh          ← PreCompact: blocks auto-compaction, allows /compact; SessionStart: the note after /compact (shared)
 ```
 
@@ -29,7 +30,7 @@ Judgement never lives here: a hook can measure, block and remind, but only a ski
 | `PreCompact` | `auto` | `pre-compact-handoff.sh auto` | Blocks compaction (exit 2), as the window nears its limit or while the session sits idle, and leaves this session's marker for the note your next prompt in it shows |
 | `PreCompact` | `manual` | `pre-compact-handoff.sh manual` | Allows (exit 0); a deliberate `/compact` is not overridden, and it leaves this session's marker for the note shown once the compaction is done |
 | `SessionStart` | `compact` | `pre-compact-handoff.sh compacted` | After a `/compact`, shows the note and tells the session its earlier conversation is now a summary (always exit 0); after any other compaction it says nothing |
-| `PreToolUse` | `Edit\|Write\|MultiEdit\|NotebookEdit` | `how-to-read-only.sh` | Refuses (exit 2) a file tool's edit or write at or under `how-to/`, the read-only user guide, whatever the settings say; exits 0 for every other path and tool, and on bad input or its own error; on a `python3` older than the minimum below it judges nothing, lets every call through (exit 0) and warns on each that it did not work |
+| `PreToolUse` | `Edit\|Write\|MultiEdit\|NotebookEdit` | `how-to-read-only.sh` | Refuses (exit 2) a file tool's edit or write at or under `how-to/`, the read-only user guide, whatever the settings say, but lets one through whose target, as written and as the disk resolves it, lies in `how-to/src/project/` or `how-to/workflows/local/`; exits 0 for every other path and tool, and on bad input or its own error; on a `python3` older than the minimum below it judges nothing, lets every call through (exit 0) and warns on each that it did not work |
 
 `pre-compact-handoff.sh` works as a pair with `"autoCompactEnabled": false` and
 `"idleCompaction": false`, which the seed `.claude/settings.json` sets beside each other: the
@@ -74,7 +75,10 @@ the thresholds. It needs `python3` and stays silent without it, and it never blo
 `python3` neither blocks anything: each lets the prompt or the call go ahead and warns, every
 time, that it did NOT work, naming the Python it found and asking you to upgrade. The warning
 reaches you on screen and reaches the session, so the session can pass it on. Until you
-upgrade, the deny rule alone keeps the guide read-only, and nothing measures the window.
+upgrade, nothing measures the window, and the deny rules keep edits out of the guide's own
+files only (`how-to/*.md`, `how-to/docs/`, `how-to/src/*.md`, `how-to/src/TEMPLATE-GUIDE/`,
+`how-to/workflows/*.md` and `how-to/workflows/syntek-*/`): any other path under `how-to/`, and
+a link from `how-to/src/project/` or `how-to/workflows/local/` back into the guide, is unguarded.
 
 **Exit codes.** `exit 0` lets the action go ahead; Claude Code keeps what such a hook prints on
 stderr in its debug log, not in the session. `exit 2` blocks the action, and stderr becomes the

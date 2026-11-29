@@ -79,7 +79,7 @@ The guide is the `how-to/` folder, and it holds three kinds of file.
 This template's chapters are in `how-to/src/TEMPLATE-GUIDE/syntek-media/`.
 The shared chapters, which every template of the family carries, sit one folder up, in `how-to/src/TEMPLATE-GUIDE/`, and cover updating, the coding agents and the data root.
 The reading order, by what you want to do, is in `how-to/src/TEMPLATE-GUIDE/syntek-media/CONTEXT.md`.
-The guide is read-only: read it, and never edit it.
+The guide is read-only, but for two folders of yours, `how-to/src/project/` for chapters and `how-to/workflows/local/` for procedures: read the rest, and never edit it.
 Every full update of the template puts its files back as the template wrote them, and what you had stays in Git.
 To work differently from something it says, `how-to/src/TEMPLATE-GUIDE/syntek-media/10-customising.md` shows where your own way is recorded.
 

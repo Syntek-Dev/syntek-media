@@ -62,7 +62,8 @@ that runs rather than reads: read it before running a toolkit command
 lost or turned into a conflict. To add a rule of the project's own, write it under
 'Project-specific rules' below; to change a guide or a procedure, add a same-named guide in a
 layer's `docs/project/` or a same-slug workflow in its `workflows/local/`. A departure from the
-user guide in `how-to/` is a project rule too, written under 'Project-specific rules'.
+user guide in `how-to/` is a project rule too, written under 'Project-specific rules', or a
+same-slug procedure in `how-to/workflows/local/`; your own chapters go in `how-to/src/project/`.
 
 ---
 

@@ -41,11 +41,11 @@ lost to a removal, and commit the change whole.
   file it deletes and has what they need copied out and committed.
 - **The author decides** every answer and every removal; a session runs the update only on the
   author's word, and only in the `--defaults` form step 6 gives.
-- **Never edit under `how-to/`**, even when asked: Claude Code's deny in `.claude/settings.json`
-  and the guide guard `.claude/hooks/how-to-read-only.sh` refuse it, and the next update puts
-  it back (`.claude/rules/syntek-media/06-global-rules.md` Section 3). A departure is recorded in
-  syntek-author's project settings file, 00-project.md, under Overrides or Workflow aliases,
-  where that file is present, and otherwise in `.claude/CLAUDE.md` under the heading
+- **Never edit a template's file under `how-to/`**, even when asked: Claude Code's denies in
+  `.claude/settings.json` and the guide guard `.claude/hooks/how-to-read-only.sh` refuse it, and the
+  next update puts it back (`.claude/rules/syntek-media/06-global-rules.md` Section 3). A departure
+  is recorded in syntek-author's project settings file, 00-project.md, under Overrides or Workflow
+  aliases, where that file is present, and otherwise in `.claude/CLAUDE.md` under the heading
   'Project-specific rules' (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10).
 
 ## Output & naming

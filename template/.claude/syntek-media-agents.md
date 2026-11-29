@@ -96,13 +96,17 @@ paths and paid-call discipline. Do not infer author approval from client permiss
   alone; never its `pull`. `.claude/rules/syntek-media/06-global-rules.md` Section 12 says the
   rest; never work round a refusal. Where one of these scripts warns that it did not run because
   Python is older than 3.14, tell the author at once, in its words, and ask them to upgrade.
-- **The user guide is read-only.** Claude Code denies edits under `how-to/`, and its guide
+- **The user guide is read-only**, but for the author's `how-to/src/project/` and
+  `how-to/workflows/local/`. Claude Code denies edits to the rest of `how-to/`, and its guide
   guard (`.claude/hooks/how-to-read-only.sh`, a `PreToolUse` hook) refuses them; no other
   client runs the guard, and OpenCode holds the `how-to/*` deny only where its file carries it
-  (a new copy's does; `--write` adds it to an older one). Never edit, write, move or delete
-  anything under `how-to/`, except through a template's update, its recovery and the commands
-  an update report prints for a file there: every full update puts the guide's files back. A
-  departure goes where `.claude/rules/syntek-media/01-layout-and-routing.md` Section 10 says.
+  (a new copy's does, with asks for the two folders after it; `--write` adds the
+  `how-to/docs/*` and `how-to/src/TEMPLATE-GUIDE/*` denies to an older one, and the two asks
+  are added by hand, as `how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md` says). Never edit,
+  write, move or delete anything else under `how-to/`, except through a template's update, its
+  recovery and the commands an update report prints for a file there: every full update puts
+  the guide's files back. Write in the two folders only on the author's word. A departure goes
+  where `.claude/rules/syntek-media/01-layout-and-routing.md` Section 10 says.
 - **Permission is not approval.** A client that lets you edit or run a command has not given
   the author's approval. Approving a script, a take, a cut or a post, and anything else the
   rules reserve to the author, still needs the author's explicit word.
@@ -135,9 +139,10 @@ and the rules ship always.
   each folder's CONTEXT.md and CLAUDE.md yourself. Start it at the project root: its permission
   paths are relative to the folder it starts in, and the last matching rule wins. OpenCode
   also lists CONTEXT.md and CLAUDE.md in `.claude/skills` as two skills, `CONTEXT` and
-  `CLAUDE`: they are the folder's map, not procedures, so never run them. Of the four edit
-  denies opencode.json ships, three name another template's paths and are inert here, and the
-  fourth, `how-to/*`, is the guide's.
+  `CLAUDE`: they are the folder's map, not procedures, so never run them. Of the six edit
+  denies opencode.json ships, three name another template's paths and are inert here, and
+  three, `how-to/*`, `how-to/docs/*` and `how-to/src/TEMPLATE-GUIDE/*`, are the guide's; its
+  two edit asks, after `how-to/*`, open the author's two folders there.
 - **Local models** run through OpenCode: opencode.json names the server and its context,
   which must not exceed what the server loads. Test tool calling on a scratch repository
   before trusting a local model with a script. Codex can use a local model only through your
@@ -227,7 +232,9 @@ server does not approve a credit-spending call.
 Media's guide lies in `how-to/src/TEMPLATE-GUIDE/syntek-media/` (its chapters),
 `how-to/docs/syntek-media/` (its guides) and `how-to/workflows/syntek-media/` (its procedures);
 start at `how-to/src/TEMPLATE-GUIDE/syntek-media/01-overview.md`. Read it, never edit it. Run a
-procedure there as its folder says, with its checklist open; `run-media-workflow` never routes one.
+procedure there as its folder says, with its checklist open, unless a folder of its slug in
+`how-to/workflows/local/` replaces it; `run-media-workflow` never routes one. The author's own
+chapters are in `how-to/src/project/`.
 Another template's guide sits beside it, in folders named for that template.
 
 ## Enabling an existing project

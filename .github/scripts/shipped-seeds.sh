@@ -24,7 +24,8 @@
 #                    family-shared.json records them in the family's format, and checks 21–27
 #                    hold the files, the four blocks and the renders to that record (since
 #                    0.6.0 forty-three files, since 0.7.0 from syntek-author's v0.9.1, since 0.9.0 its
-#                    v0.11.1, since 0.11.0 its v0.12.0, D81, D84, D89, D91).
+#                    v0.11.1, since 0.11.0 its v0.12.0, since 0.13.0 its v0.13.0 and forty-seven files,
+#                    D81, D84, D89, D91, D98).
 #
 #                    Thirty-eight checks:
 #                      1. Every DESIGN.md seed and shared file is listed in copier.yml's
@@ -41,7 +42,7 @@
 #                         table header with no rows is empty: the website and blog profiles'
 #                         `## Sites` and the newsletter profile's `## Lists` ship that way
 #                         (DESIGN.md D61, Section 6.15).
-#                      8. Each shared path (fifty since 0.6.0: D11, D80, D84) has its
+#                      8. Each shared path (fifty since 0.6.0, fifty-four since 0.13.0: D11, D80, D84, D98) has its
 #                         update-gated _exclude line ("_copier_operation == 'update'"), and so
 #                         does each of the two client folders syntek-author gates whole (.codex
 #                         and .gemini, which take no _skip_if_exists line: D80); nothing else
@@ -67,12 +68,12 @@
 #                     12. .claude/settings.json breaks DESIGN.md D13: model opus,
 #                         autoCompactEnabled false, since 0.6.0 idleCompaction false (D81) and,
 #                         since 0.7.0, outputStyle Concise (syntek-author D60);
-#                         exactly the three denies, the guide's Edit(/how-to/**) (D84) and the
+#                         exactly the three denies, the guide's six Edit(/how-to/…) rules (D84, D98) and the
 #                         family's embed_graph_tool deny, in that order, the six allows and the
 #                         nine ElevenLabs tools (D90), the two voice remix run asks (D82) and the family's
 #                         eight MCP asks, those eight in the family's order (D80); a hooks key
 #                         equal, as parsed JSON, to the hooks object of the seed at the tag
-#                         SM_FAMILY_RELEASE names (v0.12.0's, unchanged since v0.9.1, D91: the
+#                         SM_FAMILY_RELEASE names (v0.13.0's, unchanged since v0.9.1, D91, D98: the
 #                         four handoff-hook entries, SessionStart compact among them, then the
 #                         data-root guard and the guide guard: D80, D81, D84); and no
 #                         owner-specific key (effortLevel, ultracode, enabledPlugins, disable*).
@@ -192,7 +193,7 @@
 #                         --check` exits other than 0 or 1, or finds missing a rule that is not
 #                         one of media's own seed rules (the two voice remix run
 #                         asks, the two Edit denies, the fifteen allows: DESIGN.md D13, D90; never the
-#                         guide's Edit(/how-to/**), a family rule, D84): the vendored
+#                         guide's six Edit(/how-to/…) rules, family rules, D84, D98): the vendored
 #                         client files carry the family's eight asks and its deny already (D80),
 #                         so only media's own reach them by hand, through the --write line of
 #                         _message_after_copy; or, in a scratch copy of the render, --write
@@ -213,7 +214,7 @@
 #                     31. migrations/family-refresh.json, media's own refresh data (D81, D84),
 #                         is missing, is not JSON, or does not hold "format": 1 and "template":
 #                         "syntek-media", without which every lane of the update script is off;
-#                         or its refresh is not exactly the twenty-seven family-shared files
+#                         or its refresh is not exactly the thirty-one family-shared files
 #                         (SM_REFRESH_PATHS), or its restore not exactly ["how-to"]; or a hook
 #                         entry under settings names no shared hook in .claude/hooks/ that
 #                         SM_FAMILY_SHARED lists and family-shared.json records at mode 755, so
@@ -944,6 +945,7 @@ offers_checks() {
     SR_TOP="$(printf '%s\n' "${SM_REFRESH_TOP[@]}")" SR_DENY="$(printf '%s\n' "${SM_REFRESH_DENY[@]}")" \
     SR_ASK="$(printf '%s\n' "${SM_REFRESH_ASK[@]}")" SR_HOOKS="$SM_REFRESH_HOOKS" \
     SR_SERVERS="$SM_REFRESH_MCP_SERVERS" SR_FILES="$SM_REFRESH_MCP_FILES" SR_FAMILY="$SM_FAMILY_SHARED" \
+    SR_SUPERSEDES="$SM_REFRESH_SUPERSEDES" \
     python3 -I - "$SM_ROOT/$SM_REFRESH_DATA" "$TPL/.claude/settings.json" "$SM_ROOT/$SM_FAMILY_MANIFEST" <<'PYREFRESH'
 import json, os, re, sys
 E = os.environ
@@ -970,7 +972,7 @@ if data.get("refresh") != want_paths:
     have = data.get("refresh") if isinstance(data.get("refresh"), list) else []
     miss = [p for p in want_paths if p not in have]
     extra = [str(p) for p in have if p not in want_paths]
-    say(f"refresh is not exactly the twenty-seven family-shared files syntek-author lists, in its order (missing: {', '.join(miss) or 'none'}; "
+    say(f"refresh is not exactly the thirty-one family-shared files syntek-author lists, in its order (missing: {', '.join(miss) or 'none'}; "
         f"extra: {', '.join(extra) or 'none'}): a listed file reaches every project and cannot be withdrawn (DESIGN.md D81, D84)")
 if data.get("restore") != [E["SR_RESTORE"]]:
     say(f"restore is {json.dumps(data.get('restore'))}, not [\"{E['SR_RESTORE']}\"]: the update restores the read-only guide folder and nothing else (DESIGN.md D84)")
@@ -1045,8 +1047,12 @@ want_top = {}
 for kv in [t for t in E["SR_TOP"].splitlines() if t]:
     k, v = kv.split("=", 1)
     want_top[k] = json.loads(v)
+# D98 (syntek-author D62): the one supersedes entry, exactly the family's.
+if settings.get("supersedes") != json.loads(E["SR_SUPERSEDES"]):
+    say(f"settings.supersedes is {json.dumps(settings.get('supersedes'))[:160]}, not the family's swap of Edit(/how-to/**) for the six "
+        "guide denies (DESIGN.md D98; syntek-author D62)")
 for k in sorted(settings):
-    if k in ("hooks", "permissions"):
+    if k in ("hooks", "permissions", "supersedes"):
         continue
     if k not in want_top:
         why = "the model is the owner's to choose" if k == "model" else "only the two compaction values and the output style are listed"
@@ -1136,7 +1142,7 @@ if sorted(order) == sorted(family) and order != family:
 wdeny = [w for w in os.environ["SM_DENY"].split("\n") if w]
 hdeny = [h for h in perms.get("deny") or [] if h in wdeny]
 if sorted(hdeny) == sorted(wdeny) and hdeny != wdeny:
-    print("denies its rules out of D13's order: media's three, then the guide's Edit(/how-to/**), then the family's "
+    print("denies its rules out of D13's order: media's three, then the guide's six Edit(/how-to/…) rules, then the family's "
           "embed_graph_tool deny (DESIGN.md D13, D84)")
 PY
 }
@@ -1150,8 +1156,8 @@ permissions_checks() { # on TREE
   local -A mine=()
   sm_py_older "$(sm_py_version python3 || printf '0.0')" \
     && die "check 29 needs python3 $SM_PYTHON_MIN or later, which the vendored permissions script needs since its v0.6.0 bytes (DESIGN.md D81)"
-  # Media's own seed rules: the guide's Edit(/how-to/**) is syntek-author's (D84; syntek-author
-  # D56), which the vendored opencode.json already holds as how-to/*, so it is never one of them.
+  # Media's own seed rules: the guide's six Edit(/how-to/…) rules are syntek-author's (D84, D98; syntek-author
+  # D56, D62), which the vendored opencode.json expresses as its how-to rules, so they are never among them.
   for r in "${SM_SETTINGS_ASK[@]}" "${SM_SETTINGS_DENY[@]}" "${SM_SETTINGS_ALLOW[@]}"; do
     [[ "$r" == "Edit(/how-to/"* ]] && continue
     mine["$r"]=1
@@ -1414,7 +1420,7 @@ write_fixture() { # $1 = repo root
   # The refresh data (D81), from the lists check 31 holds the real one to.
   SR_PATHS="$SM_REFRESH_PATHS" SR_TOP="$(printf '%s\n' "${SM_REFRESH_TOP[@]}")" SR_HOOKS="$SM_REFRESH_HOOKS" \
   SR_DENY="$(printf '%s\n' "${SM_REFRESH_DENY[@]}")" SR_ASK="$(printf '%s\n' "${SM_REFRESH_ASK[@]}")" \
-  SR_SERVERS="$SM_REFRESH_MCP_SERVERS" SR_FILES="$SM_REFRESH_MCP_FILES" \
+  SR_SERVERS="$SM_REFRESH_MCP_SERVERS" SR_FILES="$SM_REFRESH_MCP_FILES" SR_SUPERSEDES="$SM_REFRESH_SUPERSEDES" \
   python3 -I - "$r/$SM_REFRESH_DATA" "$SM_REFRESH_TEMPLATE" "$SM_REFRESH_RESTORE" <<'PYFIX'
 import json, os, sys
 E = os.environ
@@ -1422,7 +1428,8 @@ top = {kv.split("=", 1)[0]: json.loads(kv.split("=", 1)[1]) for kv in E["SR_TOP"
 files = {l.split("\t")[0]: l.split("\t")[1].split(".") for l in E["SR_FILES"].splitlines() if l.strip()}
 data = {"format": 1, "template": sys.argv[2], "refresh": E["SR_PATHS"].split(), "restore": [sys.argv[3]],
         "settings": dict(top, hooks=json.loads(E["SR_HOOKS"]),
-                         permissions={"deny": E["SR_DENY"].splitlines(), "ask": E["SR_ASK"].splitlines()}),
+                         permissions={"deny": E["SR_DENY"].splitlines(), "ask": E["SR_ASK"].splitlines()},
+                         supersedes=json.loads(E["SR_SUPERSEDES"])),
         "mcp": {"servers": E["SR_SERVERS"].split(), "files": files}}
 os.makedirs(os.path.dirname(sys.argv[1]), exist_ok=True)
 open(sys.argv[1], "w").write(json.dumps(data, indent=2) + "\n")
@@ -1648,8 +1655,8 @@ production/docs/{reference,project}/voiceover.md'
   sed -i 's/"timeout":10}]}],"PreToolUse"/"timeout":30}]}],"PreToolUse"/' "$t/.claude/settings.json"; probe "check 12 fires when a family hook registration drifts (D80)" "check 12 — .claude/settings.json hooks are not exactly syntek-author's $SM_FAMILY_RELEASE seed's hooks object"; cp "$tmp/h" "$t/.claude/settings.json"
   sed -i 's/"idleCompaction": false/"idleCompaction": true/' "$t/.claude/settings.json"; probe "check 12 fires when idle compaction is switched on (D81)" "check 12 — .claude/settings.json idleCompaction is not false"; cp "$tmp/h" "$t/.claude/settings.json"
   sed -i 's/"outputStyle": "Concise"/"outputStyle": "Explanatory"/' "$t/.claude/settings.json"; probe "check 12 fires when the output style is not the family's Concise (D13)" "check 12 — .claude/settings.json outputStyle is not \"Concise\" — the family's output style"; cp "$tmp/h" "$t/.claude/settings.json"
-  sed -i 's#"Edit(/how-to/\*\*)", ##' "$t/.claude/settings.json"; probe "check 12 fires when the guide's deny is lost (D84)" "check 12 — .claude/settings.json does not deny Edit(/how-to/**)"; cp "$tmp/h" "$t/.claude/settings.json"
-  sed -i 's#"Edit(/how-to/\*\*)", "mcp__code-review-graph__embed_graph_tool"#"mcp__code-review-graph__embed_graph_tool", "Edit(/how-to/**)"#' "$t/.claude/settings.json"
+  sed -i 's#"Edit(/how-to/docs/\*\*)", ##' "$t/.claude/settings.json"; probe "check 12 fires when one of the guide's denies is lost (D84, D98)" "check 12 — .claude/settings.json does not deny Edit(/how-to/docs/**)"; cp "$tmp/h" "$t/.claude/settings.json"
+  sed -i 's#"Edit(/how-to/workflows/syntek-\*/\*\*)", "mcp__code-review-graph__embed_graph_tool"#"mcp__code-review-graph__embed_graph_tool", "Edit(/how-to/workflows/syntek-*/**)"#' "$t/.claude/settings.json"
   probe "check 12 fires when the guide's deny leaves D13's order (D84)" "check 12 — .claude/settings.json denies its rules out of D13's order"; cp "$tmp/h" "$t/.claude/settings.json"
   python3 -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); del d["hooks"]["SessionStart"]; json.dump(d,open(p,"w"))' "$t/.claude/settings.json"
   probe "check 12 fires when the SessionStart compact entry is lost (D81)" "check 12 — .claude/settings.json hooks are not exactly"; cp "$tmp/h" "$t/.claude/settings.json"
@@ -1915,7 +1922,7 @@ production/docs/{reference,project}/voiceover.md'
   f="$tmp/$SM_REFRESH_DATA"; cp "$f" "$tmp/refresh.held"
   rr() { python3 -I -c "import json,sys; p=sys.argv[1]; d=json.load(open(p)); $1; json.dump(d, open(p, 'w'), indent=2)" "$f"; }
   rr 'd["format"] = 2';                                    probe "check 31 fires when the refresh data is not format 1" "check 31 — $SM_REFRESH_DATA does not hold \"format\": 1"; cp "$tmp/refresh.held" "$f"
-  rr 'd["refresh"].remove(".claude/skills/wayfinder/SKILL.md")'; probe "check 31 fires when a refresh path is dropped" "check 31 — $SM_REFRESH_DATA refresh is not exactly the twenty-seven"; cp "$tmp/refresh.held" "$f"
+  rr 'd["refresh"].remove(".claude/skills/wayfinder/SKILL.md")'; probe "check 31 fires when a refresh path is dropped" "check 31 — $SM_REFRESH_DATA refresh is not exactly the thirty-one"; cp "$tmp/refresh.held" "$f"
   rr 'd["restore"] = ["how-to", "handoffs"]';              probe "check 31 fires when restore names more than how-to (D84)" "check 31 — $SM_REFRESH_DATA restore is"; cp "$tmp/refresh.held" "$f"
   rr 'd["settings"]["hooks"]["PreToolUse"].insert(0, [e for e in json.load(open(sys.argv[1].replace("migrations/family-refresh.json", "template/.claude/settings.json")))["hooks"]["PreToolUse"] if "dataroot" in json.dumps(e)][0])'
   probe "check 31 fires when the data-root guard is listed (D81)" "check 31 — $SM_REFRESH_DATA lists the hook entry PreToolUse Edit|Write|MultiEdit|NotebookEdit|Grep|Glob, which names no shared hook"; cp "$tmp/refresh.held" "$f"
@@ -1924,6 +1931,7 @@ production/docs/{reference,project}/voiceover.md'
   rr 'd["settings"]["permissions"]["ask"].append(d["settings"]["permissions"]["ask"].pop(0))'
   probe "check 31 fires when the asks are out of the seed's order (VEND-14)" "check 31 — $SM_REFRESH_DATA lists its ask rules out of D13's order"; cp "$tmp/refresh.held" "$f"
   rr 'd["settings"]["model"] = "opus"';                    probe "check 31 fires when the refresh data lists the model (D81)" "check 31 — $SM_REFRESH_DATA lists the top-level value model"; cp "$tmp/refresh.held" "$f"
+  rr 'd["settings"]["supersedes"][0]["new"].pop()'; probe "check 31 fires when the supersedes swap drops one of the six (D98)" "check 31 — $SM_REFRESH_DATA settings.supersedes is"; cp "$tmp/refresh.held" "$f"
   unset -f rr
   probe_clean "the baseline task last and the refresh data in shape"
 
@@ -1995,8 +2003,8 @@ production/docs/{reference,project}/voiceover.md'
   mv "$tmp/footage.held" "$rt/production/src/footage"
   STUB_PERM_MISSING='Bash(uv run toolkit/media.py voice remix run *)|mcp__scrapling__fetch' \
     probe "check 29 fires when the permissions script finds a family rule missing in a render" "check 29 — $SM_PERMISSIONS_PY --check finds mcp__scrapling__fetch missing"
-  STUB_PERM_MISSING='Edit(**/renders/**)|Edit(/how-to/**)' \
-    probe "check 29 fires when the guide's deny, a family rule, is missing in a render (D84)" "check 29 — $SM_PERMISSIONS_PY --check finds Edit(/how-to/**) missing"
+  STUB_PERM_MISSING='Edit(**/renders/**)|Edit(/how-to/docs/**)' \
+    probe "check 29 fires when one of the guide's denies, a family rule, is missing in a render (D84, D98)" "check 29 — $SM_PERMISSIONS_PY --check finds Edit(/how-to/docs/**) missing"
   STUB_PERM_STILL=1 \
     probe "check 29 fires when --write leaves a rule missing" "check 29 — after $SM_PERMISSIONS_PY --write, --check still exits 1"
   STUB_PERM_EXIT=2 \

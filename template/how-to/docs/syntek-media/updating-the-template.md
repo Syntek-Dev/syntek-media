@@ -23,10 +23,13 @@ simply deliver. An update starts from a committed tree, on a branch, one templat
   conflict markers.
 - **Seeds** are never overwritten; one you delete comes back empty.
 - **Copy-only files** are never rendered again, but the family-shared ones are refreshed where
-  you never changed them, and new settings entries and the two MCP servers are added once.
+  you never changed them, and new settings entries and the two MCP servers are added once; the
+  guide's old single deny, `Edit(/how-to/**)`, is swapped for six narrower ones where no allow
+  of yours opens `how-to/`.
 - **The user guide in `how-to/`** is put back wherever it differs, your edits and deletions
   included, and each file is listed under `RESTORED`; one it cannot safely put back is listed
-  under `LEFT AS IT IS`, with the reason. What you had stays in Git.
+  under `LEFT AS IT IS`, with the reason. What you had stays in Git. Your two folders there,
+  `how-to/src/project/` and `how-to/workflows/local/`, are never put back or listed.
 
 ## When an update stops
 
@@ -50,7 +53,8 @@ discarded, after a dry run lists what the discard would delete, and the update i
 - A conflict or a `.rej` file under `how-to/` is settled only with the commands the report
   prints, never by editing the file. A departure from the guide is recorded in syntek-author's
   project settings file, 00-project.md, under Overrides or Workflow aliases, where that file is
-  present, and otherwise in `.claude/CLAUDE.md` under the heading 'Project-specific rules'.
+  present, and otherwise in `.claude/CLAUDE.md` under the heading 'Project-specific rules', or
+  as a procedure of the same slug in `how-to/workflows/local/`.
 - New deny and ask rules are carried to the other clients with
   `python3 .claude/syntek-media-permissions.py`, `--check` first and `--write` on the author's
   word.

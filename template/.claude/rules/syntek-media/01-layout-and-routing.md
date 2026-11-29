@@ -61,12 +61,14 @@ The writing router of syntek-author, where present, reads only the layers its ow
   `publishing/src/`) is git-ignored by the nested `.gitignore` files, never hand-edited, and can
   be made again, except an approved take or audiobook master, which is archived as source media.
 - **The shared reference folder**, `how-to/`, is the user guide: read, never produced in, and
-  read-only (`.claude/rules/syntek-media/06-global-rules.md` Section 3). Media's own files lie
-  only under `how-to/docs/syntek-media/`, `how-to/src/TEMPLATE-GUIDE/syntek-media/` and
+  read-only but for the author's `how-to/src/project/` and `how-to/workflows/local/`
+  (`.claude/rules/syntek-media/06-global-rules.md` Section 3). Media's own files lie only under
+  `how-to/docs/syntek-media/`, `how-to/src/TEMPLATE-GUIDE/syntek-media/` and
   `how-to/workflows/syntek-media/`, beside the family's shared pairs and chapters; it has no
-  seed, no `docs/project/` and no `workflows/local/`. A procedure there is run as its folder
-  says, step by step with its `CHECKLIST.md` open, stopping for the author at every step that
-  changes the template's files or a settings file; `run-media-workflow` never routes one. The
+  seed and no `docs/project/`. A procedure there is run as its folder says, step by step with
+  its `CHECKLIST.md` open, stopping for the author at every step that changes the template's
+  files or a settings file, unless a folder of its slug in `how-to/workflows/local/` replaces
+  it; `run-media-workflow` never routes one. The
   author's own guides, procedures and notes go in a layer's `docs/project/` or
   `workflows/local/`, the author's own scripts in `toolkit/local/`, or in the project rules
   (Section 10).
@@ -183,7 +185,7 @@ files and registers carry no `model:` key (`.claude/rules/syntek-media/05-model-
 | **Seed-if-missing** | creates the file only if it is absent, then never touches it | the seeds below |
 | **Copy-only shared** | written by a copy only where absent and never rendered by an update; after the render, the family update script (Python 3.14 or later) acts on the family-shared ones, `settings.json` and the MCP files | the shared files below |
 | **Seed-once example** | ships at generation only; once deleted, stays deleted | the worked example piece, when one was generated |
-| **Author-owned** | never touches | everything you write: pieces, register rows, `docs/project/` guides, `workflows/local/` procedures, `toolkit/local/` tooling, edit lists, cards, plans and packages, the lessons `media-teach` writes, and the resolver's storage manifest in the footage folder |
+| **Author-owned** | never touches | everything you write: pieces, register rows, `docs/project/` guides, `workflows/local/` procedures, `how-to/src/project/` chapters, `toolkit/local/` tooling, edit lists, cards, plans and packages, the lessons `media-teach` writes, and the resolver's storage manifest in the footage folder |
 
 **Seeds** (deleting one brings back the empty seed; a platform's profile goes with its
 platform): the design register, `tokens.css` and the preview cards of `brand/src/`,
@@ -198,15 +200,17 @@ and `workflows/local/` pair, and the `toolkit/local/` pair.
 client's entrypoint, settings and pair, written only for the clients chosen when the project was
 generated) are written by whichever template is applied first; nothing media needs lives only in
 them. **The family-shared files** among them are told apart: the seven family-shared skills'
-`SKILL.md`, the three hooks with the `.claude/hooks/` pair, the `handoffs/` pair, and the five
+`SKILL.md`, the three hooks with the `.claude/hooks/` pair, the `handoffs/` pair, and the seven
 pairs and three shared chapters of `how-to/`. An update replaces a listed family-shared file the
-author never changed, writes one the project never had, and keeps and reports one the author
-edited or one holding another template's version; one the author deleted stays deleted, except
-under `how-to/`. It never refreshes the client files. To `.claude/settings.json`, `.mcp.json`
-and the MCP files of the clients the answers record, the copy and every update add the listed
-entries, values and the two servers once each, never one counted as offered, and never the
-data-root guard. Every file under `how-to/` is read-only, and every full update puts it back
-where it differs, another template's version of a shared one excepted.
+author never changed, writes one the project never had, and keeps and reports one the author edited
+or one holding another template's version; one the author deleted stays deleted, except under
+`how-to/` outside its two project folders. It never refreshes the client files. To
+`.claude/settings.json`, `.mcp.json` and the MCP files of the clients the answers record, the copy
+and every update add the listed entries, values and the two servers once each, never one counted as
+offered, and never the data-root guard; an update puts the guide's six denies in place of its old
+one where no allow opens `how-to/`. Every file under `how-to/` but its two project folders is
+read-only, and every full update puts it back where it differs, another template's version of a
+shared one excepted.
 
 **The stated exceptions:** updating across 0.4.2 replaces an .agents link to `.claude` with the
 real folder; every update holds an .agents link to a folder outside the project aside and puts
@@ -253,10 +257,11 @@ media workflow by full folder path, checked first; its Overrides may name a medi
 section, or a media skill and step. Where it is absent, project rules go in `.claude/CLAUDE.md`,
 under the heading 'Project-specific rules'.
 
-**A departure from the user guide** is recorded in the same places, never in `how-to/`: a
-departure from a guide or chapter there in the Overrides of syntek-author's 00-project.md, where
-present (a redirect included), and one from a procedure there in its Workflow aliases, by full
-folder path; otherwise it is a project rule in `.claude/CLAUDE.md`, under the heading
+**A departure from the user guide** is recorded in the same places, never in a template's file
+in `how-to/`: a departure from a guide or chapter there in the Overrides of syntek-author's
+00-project.md, where present (a redirect included), and one from a procedure there in its
+Workflow aliases, by full folder path, or by a folder of its slug in `how-to/workflows/local/`;
+otherwise it is a project rule in `.claude/CLAUDE.md`, under the heading
 'Project-specific rules'. The guide explains; where it and these rules differ, the rules decide.
 
 **Precedence**, highest first: (1) syntek-author's 00-project.md, where present; (2) the project

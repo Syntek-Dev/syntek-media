@@ -24,8 +24,9 @@ from a separate context, the skill runs itself as a forked subagent (`context: f
 
 A template job (finishing a copy, changing the answers, updating, recovering from a stopped
 update, enabling a coding-agent client, reporting a template problem) belongs to no skill and
-not to `run-media-workflow`: its procedure under `how-to/workflows/syntek-media/` is run as its
-folder says (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 3).
+not to `run-media-workflow`: its procedure under `how-to/workflows/syntek-media/`, or the folder
+of its slug in `how-to/workflows/local/` that replaces it, is run as its folder says
+(`.claude/rules/syntek-media/01-layout-and-routing.md` Section 3).
 
 **The skills in Section 3 are template-owned by syntek-media**, even where
 `.claude/skills/CONTEXT.md`, written by whichever template was applied first, calls any skill

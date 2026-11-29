@@ -38,8 +38,8 @@ given it, without touching a file the author already has.
 - **.agents is settled by hand**, with the author: a real skills folder in it, or a skills link
   anywhere but the project's own skill tree, stays as it is; an .agents link outside the project
   stays a link.
-- **Never edit `.copier-answers.syntek-media.yml` by hand**, and never edit under `how-to/`
-  (`.claude/rules/syntek-media/06-global-rules.md` Sections 11 and 3).
+- **Never edit `.copier-answers.syntek-media.yml` by hand**, and never edit a template's file
+  under `how-to/` (`.claude/rules/syntek-media/06-global-rules.md` Sections 11 and 3).
 - **A client's permission is never the author's approval.** The spending approval and the
   production rules apply in every client, as the bridge says.
 

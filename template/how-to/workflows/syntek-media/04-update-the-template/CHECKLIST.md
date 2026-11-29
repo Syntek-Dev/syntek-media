@@ -37,7 +37,7 @@ model: opus
 - [ ] Every migration's output read with the author, the 0.6.0 crossing report among it where this update crossed 0.6.0, and each hand edit it names made. · _opus_
 - [ ] Every `CONFLICT` resolved with the author; under `how-to/`, nothing edited, only the `git add` its `RESTORED` entry gives. · _opus_
 - [ ] Every `.rej` file dealt with; under `how-to/`, removed only with the `rm` line the report prints, by the author in their own terminal where Claude Code refuses it. · _sonnet_
-- [ ] `RESTORED` and `LEFT AS IT IS` read with the author and each reason acted on; any departure recorded in syntek-author's project settings file where present, otherwise under 'Project-specific rules' in `.claude/CLAUDE.md`, never in `how-to/`. · _opus_
+- [ ] `RESTORED` and `LEFT AS IT IS` read with the author and each reason acted on; any departure recorded in syntek-author's project settings file where present, otherwise under 'Project-specific rules' in `.claude/CLAUDE.md`, or as a same-slug procedure in `how-to/workflows/local/`, never in a template's file in `how-to/`. · _opus_
 - [ ] Every `NOT UPDATED`, `DELETED`, `NOT RESTORED`, `NOT ADDED` and `NOT COMPARED` entry decided with the author; `take:` and `restore:` run only on their word. · _opus_
 - [ ] The settings entries and MCP servers the report says it added noted; any entry it names for adding by hand added with the author. · _opus_
 - [ ] `git diff` read with the author; after a platform or media-kind change, the files that describe the options edited by hand. · _opus_
@@ -45,6 +45,6 @@ model: opus
 
 ## Done When
 
-- [ ] **Nothing under `how-to/` was edited by hand:** every change there came from the update or the commands its report printed. · _opus_
+- [ ] **No template's file under `how-to/` was edited by hand:** every change there came from the update or the commands its report printed. · _opus_
 - [ ] The update is committed with `.copier-answers.syntek-media.yml`, and `git status` reports nothing to commit. · _sonnet_
 - [ ] Any other template's update is left for its own procedure, after this commit. · _sonnet_

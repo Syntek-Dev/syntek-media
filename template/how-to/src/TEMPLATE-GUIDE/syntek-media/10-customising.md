@@ -11,6 +11,7 @@ Everything you write is yours, and no update ever touches it.
 - The seeds are yours: the registers and logs, the footage manifest, the schedule, `brand/src/design-system/tokens.css`, `brand/src/voice/voice.md`, the platform profiles and `brand/src/platforms/overrides.toml`.
 - A seed you delete comes back empty at the next update, because the skills read it by its path.
 - Each layer's `docs/project/` and `workflows/local/` are yours, for guides and procedures of your own.
+- In the guide, `how-to/src/project/` is yours for chapters of your own, and `how-to/workflows/local/` for procedures of your own about the templates.
 - `toolkit/local/` is yours, for scripts, data and notes of your own; a Python script there runs without a permission prompt, so keep only scripts you trust in it.
 - A skill of your own goes in a new folder under `.claude/skills/`, with a name that collides with no skill of either template, and no update touches it.
 - The shared files a copy writes only where they are missing, such as `README.md`, `CONTEXT.md`, `.claude/CLAUDE.md` and `.claude/MEMORY.md`, are yours to edit too.
@@ -41,15 +42,17 @@ Change how the project behaves instead, and the template's file stays as it ship
 
 ## Departing from the guide
 
-- `how-to/` explains the template version this project runs, so it stays exactly as the template wrote it.
-- Claude Code's deny in `.claude/settings.json` and the guide guard `.claude/hooks/how-to-read-only.sh` refuse edits there, even when you ask.
+- `how-to/` explains the template version this project runs, so the templates' files there stay exactly as each template wrote them.
+- Claude Code's denies in `.claude/settings.json` and the guide guard `.claude/hooks/how-to-read-only.sh` refuse edits to them, even when you ask.
 - Every full update puts the template's text back on any file of the guide that differs, a deleted one included, and lists each one in its report.
 - What you had stays in Git, so nothing you wrote there is lost.
 - To work differently from a chapter, a guide or a procedure, record the difference in syntek-author's project settings file, 00-project.md, under Overrides or Workflow aliases, where that file is present.
 - Otherwise record it in `.claude/CLAUDE.md` under the heading 'Project-specific rules'.
-- Never record it in `how-to/`.
-- The guide's procedures have no `workflows/local/`, so a procedure of yours that replaces one is named in an alias row or a project rule.
-- Keep your own notes in a layer's `docs/project/` or `workflows/local/`, never in the guide.
+- Never record it in a template's file in `how-to/`.
+- To replace one of the guide's procedures, write a folder in `how-to/workflows/local/` with the same slug, the name after its number, and a session runs it as its own folder says.
+- An alias row or a project rule that names your procedure works too.
+- Keep a chapter of your own in `how-to/src/project/`, and your notes in a layer's `docs/project/` or `workflows/local/`, never elsewhere in the guide.
+- Every full update leaves your two folders in the guide alone, and refreshes their pairs only while you have not changed them.
 
 ## `.claude/settings.json` is shared
 

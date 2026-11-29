@@ -38,11 +38,12 @@ how-to/docs/syntek-media/
 
 **Ownership.** Every file here is syntek-media's: template-owned, written by Copier, and put back
 by every full update where it differs, your edits and deletions included; what you had stays in
-Git. There is no `docs/project/` beside these guides. Where this project works differently from a
-guide, the difference is recorded in syntek-author's project settings file, 00-project.md, under
-Overrides, where that file is present, and otherwise in `.claude/CLAUDE.md` under the heading
-'Project-specific rules' (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10),
-never as an edit here.
+Git. There is no `docs/project/` beside these guides: a chapter of this project's own goes in
+`how-to/src/project/`, and a procedure of its own in `how-to/workflows/local/`. Where this project
+works differently from a guide, the difference is recorded in syntek-author's project settings
+file, 00-project.md, under Overrides, where that file is present, and otherwise in
+`.claude/CLAUDE.md` under the heading 'Project-specific rules'
+(`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10), never as an edit here.
 
 ## Cross-references
 

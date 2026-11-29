@@ -12,25 +12,30 @@ Find the chapter that answers the question; never treat a chapter as the work.
 
 ## How to work here
 
-- **Routing:** every chapter is under `how-to/src/TEMPLATE-GUIDE/`, whose pair says which to
-  read. The work lives in the folders the project's rules in `.claude/rules/` name, never here.
+- **Routing:** every template's chapter is under `how-to/src/TEMPLATE-GUIDE/`, whose pair says
+  which to read; the project's own are in `how-to/src/project/`. The work lives in the folders the
+  project's rules in `.claude/rules/` name, never here.
 - **Model:** **Opus**: choosing the chapter that owns an answer is judgement.
 - **Concrete steps:** go to `how-to/src/TEMPLATE-GUIDE/` → read its `CONTEXT.md` → read the
   chapter it names → follow the chapter to the rule that decides.
-- **Definition of done:** the right chapter is found, and nothing under `how-to/` changed except
-  through a template's update, its recovery and the commands its report prints.
+- **Definition of done:** the right chapter is found, and nothing under `how-to/` outside the
+  project's own folders changed except through a template's update, its recovery and the commands
+  its report prints.
 
 ## Guardrails
 
 - **This `src/` is not a production folder.** Never draft, revise, promote or file anything
   here, and never count a chapter as part of the work.
-- **Never edit, write, move or delete a chapter, even when asked**, except through a template's
-  update, its recovery and the commands its update report prints for a file here. Claude Code
-  denies it, a hook refuses it, and the next update puts the file back.
+- **Never edit, write, move or delete a chapter in `TEMPLATE-GUIDE/`, even when asked**, except
+  through a template's update, its recovery and the commands its update report prints for a
+  file there. Claude Code denies it, a hook refuses it, and the next update puts the file back.
+  A chapter in `project/` is the owner's, written or changed only on the owner's word.
 - **Check a chapter only when asked.** A template's lint and flag checks read this folder only
   when they are pointed at it; a finding here is reported to the owner, never fixed here.
 
 ## Output & naming
 
-- **Writes nothing.** Every chapter here is a template's.
-- **Names:** `TEMPLATE-GUIDE/` is the one folder here; see its `CLAUDE.md` for chapter names.
+- **Writes nothing but the owner's.** Every chapter in `TEMPLATE-GUIDE/` is a template's;
+  `project/` takes the owner's chapters.
+- **Names:** `TEMPLATE-GUIDE/` and `project/` are the two folders here; see each one's
+  `CLAUDE.md` for chapter names.

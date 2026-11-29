@@ -37,7 +37,12 @@
       "AskUserQuestion",
       "Edit(**/generated/**)",
       "Edit(**/renders/**)",
-      "Edit(/how-to/**)",
+      "Edit(/how-to/*.md)",
+      "Edit(/how-to/docs/**)",
+      "Edit(/how-to/src/*.md)",
+      "Edit(/how-to/src/TEMPLATE-GUIDE/**)",
+      "Edit(/how-to/workflows/*.md)",
+      "Edit(/how-to/workflows/syntek-*/**)",
       "mcp__code-review-graph__embed_graph_tool"
     ]
   },

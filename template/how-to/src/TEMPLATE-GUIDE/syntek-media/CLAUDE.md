@@ -20,8 +20,9 @@ and route to the rule that decides.
   `how-to/workflows/syntek-media/` behind what it explains, and its 'Next' what to read after
   it.
 - **A job a procedure covers** is run from `how-to/workflows/syntek-media/` as that folder says,
-  step by step with its checklist open, never through `run-media-workflow`, which does not route
-  the guide's procedures.
+  step by step with its checklist open, unless a folder of its slug in `how-to/workflows/local/`
+  replaces it, and never through `run-media-workflow`, which does not route the guide's
+  procedures.
 - **Model:** **Opus**: matching a question to the chapter and the rule that own it is judgement,
   and a wrong answer is acted on with full confidence
   (`.claude/rules/syntek-media/05-model-allocation.md`).
@@ -46,11 +47,11 @@ and route to the rule that decides.
 - **Never quote a chapter as a rule.** Cite the rule as the reason for an action; a chapter only
   explains it.
 - **Record a departure where the rules say**, never in a chapter: in syntek-author's project
-  settings file, under Overrides or Workflow aliases, where it is present, and otherwise in
-  `.claude/CLAUDE.md` under the heading 'Project-specific rules'
-  (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10).
-- **Never add a chapter here.** The author's own guides and notes go in a layer's
-  `docs/project/`, and procedures in its `workflows/local/`.
+  settings file, under Overrides or Workflow aliases, where it is present, as a procedure of the
+  same slug in `how-to/workflows/local/`, or otherwise in `.claude/CLAUDE.md` under the heading
+  'Project-specific rules' (`.claude/rules/syntek-media/01-layout-and-routing.md` Section 10).
+- **Never add a chapter here.** The author's own chapters go in `how-to/src/project/`, on the
+  author's word, and guides and notes in a layer's `docs/project/`.
 
 ## Output & naming
 

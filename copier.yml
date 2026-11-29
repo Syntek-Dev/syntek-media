@@ -191,9 +191,9 @@ _exclude:
   #
   # ── Shared root files: copy only, never on update (DESIGN.md D11, Section 3.6) ──
   #
-  # The fifty shared paths (D73, D76, D80, D84): the nineteen below, then D80's seventeen
-  # after the D76 note, then D84's fourteen. syntek-author ships every one of them but the
-  # retired .claude/mcp_config.json. Each has TWO lines in this file and needs both:
+  # The fifty-four shared paths (D73, D76, D80, D84, D98): the nineteen below, then D80's
+  # seventeen after the D76 note, then D84's fourteen, then D98's four. syntek-author ships
+  # every one of them but the retired .claude/mcp_config.json. Each has TWO lines in this file and needs both:
   # this update gate, so Copier's update never renders it and never recreates a copy the
   # author deleted; and its anchored line in _skip_if_exists below, so a copy over a project
   # that already has it skips it (exit 0) instead of stopping with 'Interactive session
@@ -203,7 +203,7 @@ _exclude:
   # rule binds Copier alone, and coexistence rule 3 no longer calls media stricter (D81). D81's
   # update script, last in _migrations, is the stated exception for the paths its refresh data
   # lists:
-  # it refreshes the twenty-seven listed family-shared files where the project's copy still
+  # it refreshes the thirty-one listed family-shared files where the project's copy still
   # equals a revision of its render history, and writes one only where the owner never had it
   # (a deleted one stays deleted); it offers the listed settings entries and top-level values
   # to .claude/settings.json and the two MCP servers to the MCP files once each; and it puts
@@ -258,7 +258,7 @@ _exclude:
   - /.claude/mcp_config.json
   #
   # D80: seventeen more shared paths, syntek-author's family-shared files (syntek-author D48,
-  # D51), vendored byte for byte from its v0.12.0 tag (since 0.11.0, D91) and listed in
+  # D51), vendored byte for byte from its v0.13.0 tag (since 0.13.0, D98) and listed in
   # family-shared.json: the Gemini CLI settings and their pair, OpenCode's settings, the
   # SKILL.md of the seven working-practice skills, the two session hooks with the
   # .claude/hooks/ pair, and the handoffs/ pair. Each takes the same two lines as the
@@ -289,7 +289,7 @@ _exclude:
   - "<: if _copier_operation == 'update' :>/handoffs/CLAUDE.md<: endif :>"
   #
   # D84: fourteen more shared paths, syntek-author's family-shared files for the user guide
-  # (syntek-author D56), vendored byte for byte from its v0.12.0 tag (since 0.11.0, D91) with
+  # (syntek-author D56), vendored byte for byte from its v0.13.0 tag (since 0.13.0, D98) with
   # every other family file and listed in family-shared.json: the guide guard,
   # .claude/hooks/how-to-read-only.sh, then the five container pairs of how-to/ and its three
   # shared chapters, in syntek-author's order. Each takes the same two lines as the rest, FILE
@@ -314,6 +314,12 @@ _exclude:
   - "<: if _copier_operation == 'update' :>/how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md<: endif :>"
   - "<: if _copier_operation == 'update' :>/how-to/workflows/CONTEXT.md<: endif :>"
   - "<: if _copier_operation == 'update' :>/how-to/workflows/CLAUDE.md<: endif :>"
+  # The project's own guide chapters and how-to procedures (D98; syntek-author D62): the two
+  # folders' pairs, family-shared and copy-only; the update script refreshes each while unchanged.
+  - "<: if _copier_operation == 'update' :>/how-to/src/project/CONTEXT.md<: endif :>"
+  - "<: if _copier_operation == 'update' :>/how-to/src/project/CLAUDE.md<: endif :>"
+  - "<: if _copier_operation == 'update' :>/how-to/workflows/local/CONTEXT.md<: endif :>"
+  - "<: if _copier_operation == 'update' :>/how-to/workflows/local/CLAUDE.md<: endif :>"
   #
   # The two client folders as well, syntek-author's own lines (its copier.yml, D47), so an
   # update never creates an empty .codex/ or .gemini/ in a project that never had one or whose
@@ -539,7 +545,7 @@ _exclude:
 # preview cards) and why that emptiness is audited by `.github/scripts/shipped-seeds.sh`, not
 # trusted.
 #
-# The fifty shared paths are here for a second reason (D11, D76, D80, D84): a copy over a
+# The fifty-four shared paths are here for a second reason (D11, D76, D80, D84): a copy over a
 # project that already has one must skip it rather than abort. Their update-gated lines in
 # _exclude above make them copy-only as well, so unlike every other line here Copier never
 # recreates them. The exceptions are D81's update script, which writes a listed family-shared
@@ -619,6 +625,11 @@ _skip_if_exists:
   - /how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md
   - /how-to/workflows/CONTEXT.md
   - /how-to/workflows/CLAUDE.md
+  # ── D98: the pairs of the project's own guide chapters and how-to procedures (family-shared; also update-gated in _exclude) ──
+  - /how-to/src/project/CONTEXT.md
+  - /how-to/src/project/CLAUDE.md
+  - /how-to/workflows/local/CONTEXT.md
+  - /how-to/workflows/local/CLAUDE.md
   # ── brand/: the design register, the design system and the spoken voice ──
   # tokens.css and the two layout components (previews/thumbnail.html and previews/card.html)
   # are the brand's source of truth, written by hand (D18); art made in a design app comes back
@@ -982,9 +993,9 @@ DATE:
 # project uses, and their models (syntek-author D47); where its binary files are kept, and
 # with what layout (syntek-author D50); and which service keeps a copy of that data root
 # (syntek-author D53). Since 0.5.0 (D80) the lines strictly between the two marker lines below
-# are syntek-author's family-shared 'questions' block, byte for byte: since 0.11.0 at its
-# v0.12.0 tag (D91), not its v0.5.0, v0.8.0, v0.9.1 or v0.11.1 (D81, D89), as
-# family-shared.json records it.
+# are syntek-author's family-shared 'questions' block, byte for byte: since 0.13.0 at its
+# v0.13.0 tag (D98; unchanged since v0.12.0), not its v0.5.0, v0.8.0, v0.9.1, v0.11.1 or
+# v0.12.0 (D81, D89, D91), as family-shared.json records it.
 # Never edit them here: they come again only from a later syntek-author tag (one tag for all,
 # D85). Its client and model defaults now read the project's previous answers, then
 # syntek-author's record (syntek-author D47 and its Section 9 rule 7), so its peer read covers
@@ -1349,7 +1360,7 @@ DATA_PROVIDER:
 # they exist, so a release that changes what a seed must contain ships that change as a
 # migration too. And a release that stops shipping a seed ships a migration that preserves it
 # first: a seed dropped from template/ is deleted from the project by the next update, filled
-# in or not (probe h2; Section 10). The fifty shared paths are not seeds of media's to
+# in or not (probe h2; Section 10). The fifty-four shared paths are not seeds of media's to
 # migrate: media never mutates a shared file (D11) but by its stated exceptions. THERE ARE
 # THREE (D11, D76, D81). D76's v0.4.2 migration below replaces the shipped .agents -> .claude
 # link with the real folder, because the link breaks every sandboxed Codex command in the
@@ -1357,7 +1368,7 @@ DATA_PROVIDER:
 # an .agents link that leaves the project aside before the render and back after it: the net
 # change is zero, and the link's target is never touched. And since 0.6.0 D81's update script,
 # migrations/family-update.py, run by the family 'update' entry that closes this list: its
-# lanes refresh the twenty-seven listed
+# lanes refresh the thirty-one listed
 # family-shared files the owner never changed, write one only where the owner never had it,
 # offer the listed settings entries, top-level values and MCP servers once each, and put the
 # guide under how-to/ back, as migrations/family-refresh.json lists them (D81, D84). Every
@@ -1404,7 +1415,7 @@ _migrations:
   #
   # Since 0.4.5 the pair is syntek-author's family-shared 'migrations' block (D85; syntek-author
   # D48): the lines strictly between the two marker lines below are that block's bytes, since
-  # 0.11.0 at syntek-author's v0.12.0 tag (D91), as migrations/agents-outside-link.py is its
+  # 0.11.0 at syntek-author's v0.12.0 tag (D91), since 0.13.0 its v0.13.0 (D98), as migrations/agents-outside-link.py is its
   # script. The block's bytes are unchanged since v0.5.0; the script now needs Python 3.14 and,
   # below it, moves nothing and prints a framed message naming the Python found. Never edit
   # either here; both come again only from a later syntek-author tag (shipped-seeds.sh checks
@@ -1476,8 +1487,8 @@ _migrations:
   - version: v0.9.0
     command: '"<% _copier_python %>" "<% _copier_conf.src_path %>/migrations/v0.9.0-footage-roles.py"'
     when: "<% _stage == 'after' %>"
-  # D81 (0.6.0): syntek-author's family-shared 'update' block, byte for byte from its v0.12.0
-  # tag (D91); the marker lines are syntek-author's too, so their D48 is syntek-author's decision,
+  # D81 (0.6.0): syntek-author's family-shared 'update' block, byte for byte from its v0.13.0
+  # tag (D98; unchanged since v0.12.0, D91); the marker lines are syntek-author's too, so their D48 is syntek-author's decision,
   # never media's D48. Its one entry runs migrations/family-update.py, vendored from the same
   # tag and never edited here, through _copier_python. It is the second stated exception to
   # the version-keyed rule (above, and .claude/CLAUDE.md Section 7.7), and it stays LAST, so it
@@ -1665,7 +1676,7 @@ _message_before_update: |
 # matching them stands here; (2) since 0.6.0 (D81) the six allows, and since 0.10.0 the nine
 # ElevenLabs tools (D90), which no lane offers, to add by hand to an existing settings.json; the
 # entries migrations/family-refresh.json lists (the two compaction values and the output style,
-# media's two voice remix run asks and syntek-author D54's eight, the five denies, the guide's Edit(/how-to/**) among them, and the handoff-hook and
+# media's two voice remix run asks and syntek-author D54's eight, the ten denies, the guide's six (D98) among them, and the handoff-hook and
 # guide-guard entries of the seed's hooks object) by hand only where the copy's baseline task
 # printed, framed in lines of =, that family-update did NOT run (a Python older than 3.14) or
 # the copy took --skip-tasks, since on 3.14 that task offers them to the file the copy kept; and
@@ -1707,7 +1718,10 @@ _message_after_copy: |
      how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md,
      how-to/src/TEMPLATE-GUIDE/the-data-root.md,
      how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md, how-to/workflows/CONTEXT.md and
-     how-to/workflows/CLAUDE.md, and, for the coding agents you chose, AGENTS.md, GEMINI.md,
+     how-to/workflows/CLAUDE.md, the pairs of your own guide chapters and how-to procedures,
+     how-to/src/project/CONTEXT.md, how-to/src/project/CLAUDE.md,
+     how-to/workflows/local/CONTEXT.md and how-to/workflows/local/CLAUDE.md, and, for the
+     coding agents you chose, AGENTS.md, GEMINI.md,
      the .agents folder with .agents/skills (a link to ../.claude/skills) and
      .agents/mcp_config.json, .codex/config.toml, .codex/CONTEXT.md, .codex/CLAUDE.md,
      .gemini/settings.json, .gemini/CONTEXT.md, .gemini/CLAUDE.md and opencode.json are
@@ -1716,7 +1730,8 @@ _message_after_copy: |
      was left exactly as it was: that pair is expected and is not a collision. Copier never
      renders one of these files on update; the update script that ends every syntek-media
      update refreshes only the family-shared files it lists, and only where you never changed
-     them, and every file under how-to/ is read-only and put back by each full update.
+     them, and every file under how-to/ but those two folders is read-only and put back by
+     each full update.
      The media rules in .claude/rules/syntek-media/ load whatever those files say,
      so naming the media layers in README.md and CONTEXT.md, and .claude/rules/syntek-media/
      in .claude/CLAUDE.md, is optional. Nothing needs adding to .gitignore or .mcp.json:
@@ -1768,11 +1783,17 @@ _message_after_copy: |
        "mcp__code-review-graph__apply_refactor_tool",
        "mcp__code-review-graph__generate_wiki_tool"
      In "deny" (nothing in a generated or renders folder is edited by hand, and every file
-     under how-to/ is read-only):
+     under how-to/ but how-to/src/project/ and how-to/workflows/local/ is read-only; where the
+     file holds the old single "Edit(/how-to/**)", put these six in its place):
        "AskUserQuestion",
        "Edit(**/generated/**)",
        "Edit(**/renders/**)",
-       "Edit(/how-to/**)",
+       "Edit(/how-to/*.md)",
+       "Edit(/how-to/docs/**)",
+       "Edit(/how-to/src/*.md)",
+       "Edit(/how-to/src/TEMPLATE-GUIDE/**)",
+       "Edit(/how-to/workflows/*.md)",
+       "Edit(/how-to/workflows/syntek-*/**)",
        "mcp__code-review-graph__embed_graph_tool"
      And from the "hooks" object of template/.claude/settings.json at the template's source:
      the handoff-hook entries (UserPromptSubmit, PreCompact auto and manual, and SessionStart
@@ -1912,7 +1933,7 @@ _tasks:
   # a failing task aborts the whole generation, or the whole update, after the files are
   # already written. Tasks 1 and 2 are syntek-author's exact commands, so without git task 1
   # fails as syntek-author's does; the toolkit and the skills need git in any case. Task 5 is
-  # syntek-author's too, transcribed byte for byte from its v0.12.0 copier.yml, and stays
+  # syntek-author's too, transcribed byte for byte from its v0.13.0 copier.yml (unchanged since v0.12.0), and stays
   # last. No task runs the permissions script: _message_after_copy item (2) gives its --write.
   #
   # There are no `mv` seed tasks. Seeds are _skip_if_exists, which is safe over an existing

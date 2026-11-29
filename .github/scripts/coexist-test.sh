@@ -1196,7 +1196,7 @@ for kv in [t for t in E["SMF_TOP"].splitlines() if t]:
     key, val = kv.split("=", 1)
     data[key] = json.loads(val)
 data["permissions"] = {"ask": [a for a in E["SMF_ASK"].splitlines() if a],
-                       "deny": ["AskUserQuestion", "Edit(**/*.pdf)", "Edit(build/**)", "Edit(/how-to/**)"] + [d for d in E["SMF_DENY"].splitlines() if d]}
+                       "deny": ["AskUserQuestion", "Edit(**/*.pdf)", "Edit(build/**)", "Edit(/how-to/*.md)", "Edit(/how-to/docs/**)", "Edit(/how-to/src/*.md)", "Edit(/how-to/src/TEMPLATE-GUIDE/**)", "Edit(/how-to/workflows/*.md)", "Edit(/how-to/workflows/syntek-*/**)"] + [d for d in E["SMF_DENY"].splitlines() if d]}
 data["hooks"] = json.loads(E["SMF_HOOKS"])
 seed.write_text(json.dumps(data, indent=2) + "\n")
 # D81: syntek-author's refresh data lists the family's entries as media's does; media's own
@@ -1471,9 +1471,9 @@ STUB
   FAMILY_DRIFT="$(sm_family_py compare "$MEDIA_SRC" "$AUTHOR_SRC")"
   probe "check 22 fires when syntek-author's seed sets a top-level value media's does not (D81)" "check 22 — _common.sh's SM_SETTINGS_TOP sets idleCompaction to false"
   cp "$tmp/seed.held" "$seed"
-  sed -i 's#"Edit(/how-to/\*\*)",##' "$seed"
+  sed -i 's#"Edit(/how-to/docs/\*\*)",##' "$seed"
   FAMILY_DRIFT="$(sm_family_py compare "$MEDIA_SRC" "$AUTHOR_SRC")"
-  probe "check 22 fires when syntek-author's seed no longer denies the guide's edits (D84)" "check 22 — _common.sh's SM_SETTINGS_DENY holds the guide's Edit(/how-to/**)"
+  probe "check 22 fires when syntek-author's seed no longer denies the guide's edits (D84, D98)" "check 22 — _common.sh's SM_SETTINGS_DENY holds the guide's Edit(/how-to/docs/**)"
   cp "$tmp/seed.held" "$seed"
   python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); m["blocks"].append({"name": "later", "source": "copier.yml", "begin": "# BEGIN family-shared later (D48)", "end": "# END family-shared later (D48)", "bytes": 1, "sha256": "0"*64}); json.dump(m,open(sys.argv[2],"w"))' "$tmp/manifest.held" "$am"
   FAMILY_DRIFT="$(sm_family_py compare "$MEDIA_SRC" "$AUTHOR_SRC")"
@@ -1481,9 +1481,19 @@ STUB
   cp "$tmp/manifest.held" "$am"
   local ar="$tmp/author/$SM_REFRESH_DATA" ac="$tmp/author/copier.yml"
   cp "$ar" "$tmp/refresh.held"; cp "$ac" "$tmp/copier.held"
-  python3 -I -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); d["refresh"].append("how-to/new-shared.md"); json.dump(d, open(p, "w"), indent=2)' "$ar"
+  python3 -I -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); d["refresh"].pop(0); json.dump(d, open(p, "w"), indent=2)' "$ar"
   FAMILY_DRIFT="$(sm_family_py compare "$MEDIA_SRC" "$AUTHOR_SRC")"
   probe "check 22 fires when the two templates' refresh lists drift (D81)" "check 22 — media's migrations/family-refresh.json lists refresh"
+  cp "$tmp/refresh.held" "$ar"
+  # D98 (syntek-author D62): syntek-author's own copy-only tooling/local/ pair is in its refresh
+  # list but not in its family manifest, so it is not drift; the supersedes swap is the family's.
+  python3 -I -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); d["refresh"].append("tooling/local/CLAUDE.md"); json.dump(d, open(p, "w"), indent=2)' "$ar"
+  FAMILY_DRIFT="$(sm_family_py compare "$MEDIA_SRC" "$AUTHOR_SRC")"
+  probe_clean "check 22 is quiet on a refresh entry of syntek-author's own that its manifest does not list (D98)"
+  cp "$tmp/refresh.held" "$ar"
+  python3 -I -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); d["settings"]["supersedes"]=[{"key": "permissions.deny", "old": "Edit(/how-to/**)", "new": ["Edit(/how-to/*.md)"]}]; json.dump(d, open(p, "w"), indent=2)' "$ar"
+  FAMILY_DRIFT="$(sm_family_py compare "$MEDIA_SRC" "$AUTHOR_SRC")"
+  probe "check 22 fires when the two templates' supersedes swaps drift (D98)" "check 22 — media's migrations/family-refresh.json supersedes"
   cp "$tmp/refresh.held" "$ar"
   python3 -I -c 'import json,sys; p=sys.argv[1]; d=json.load(open(p)); d["settings"]["newTopValue"]=True; json.dump(d, open(p, "w"), indent=2)' "$ar"
   FAMILY_DRIFT="$(sm_family_py compare "$MEDIA_SRC" "$AUTHOR_SRC")"

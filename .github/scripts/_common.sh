@@ -26,7 +26,7 @@
 #                  limit, scoped rules and rules 04's globs;
 #                - SM_FAMILY_SHARED, the family-shared set media vendors from one syntek-author
 #                  tag (DESIGN.md D80, D81, D85; syntek-author D48): forty-three files and four
-#                  blocks since 0.6.0, the update script and the user guide's fourteen among
+#                  blocks since 0.6.0, forty-seven since 0.13.0 (D98), the update script and the user guide's fourteen among
 #                  them, the one list every audit's family exemption reads, and sm_family_py,
 #                  the reader (and writer) of the root family-shared.json that records it;
 #                - a reader for a rendered tree's answers (multiselect lists included), a gate
@@ -514,7 +514,7 @@ mode_prefix() { # skill name → MEDIA- for a family skill, nothing for a media 
 # STEPS.md and CHECKLIST.md are docs-pairing.sh check 12's. kind: d = directory, f = file.
 # The client files ship only for the clients AGENT_CLIENTS ticks (DESIGN.md D80, Section 3.5;
 # syntek-author's seven gate lines); every other family-shared file ships always, the guide
-# guard and the user guide's thirteen family files under how-to/ among them since 0.6.0 (D84,
+# guard and the user guide's thirteen family files under how-to/ among them since 0.6.0, seventeen since 0.13.0 (D84, D98,
 # Section 4.4: how-to/ ships in every render, its folders and their pairs ungated). Media's own
 # files under how-to/'s three syntek-media/ folders take rows of their own.
 SM_PATHS=$(cat <<'EOF'
@@ -577,6 +577,9 @@ always        f  how-to/src/TEMPLATE-GUIDE/CLAUDE.md
 always        f  how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md
 always        f  how-to/src/TEMPLATE-GUIDE/the-data-root.md
 always        f  how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md
+always        d  how-to/src/project
+always        f  how-to/src/project/CONTEXT.md
+always        f  how-to/src/project/CLAUDE.md
 always        d  how-to/src/TEMPLATE-GUIDE/syntek-media
 always        f  how-to/src/TEMPLATE-GUIDE/syntek-media/CONTEXT.md
 always        f  how-to/src/TEMPLATE-GUIDE/syntek-media/CLAUDE.md
@@ -596,6 +599,9 @@ always        f  how-to/src/TEMPLATE-GUIDE/syntek-media/13-troubleshooting.md
 always        d  how-to/workflows
 always        f  how-to/workflows/CONTEXT.md
 always        f  how-to/workflows/CLAUDE.md
+always        d  how-to/workflows/local
+always        f  how-to/workflows/local/CONTEXT.md
+always        f  how-to/workflows/local/CLAUDE.md
 always        d  how-to/workflows/syntek-media
 always        f  how-to/workflows/syntek-media/CONTEXT.md
 always        f  how-to/workflows/syntek-media/CLAUDE.md
@@ -839,7 +845,7 @@ SM_AUTHOR_PATH_GLOBS='how-to/*/syntek-author'
 # three shared chapters. Never /how-to or a folder under it: every how-to folder also holds
 # media's template-owned files under its three syntek-media/ folders. Fifty paths, forty-nine
 # shipped; through SM_SHARED_SHIPPED they join SM_AFTER_COPY_LINES below.
-SM_SHARED="README.md CONTEXT.md .gitignore .mcp.json .claude/CLAUDE.md .claude/CONTEXT.md .claude/MEMORY.md .claude/settings.json .claude/skills/CONTEXT.md .claude/skills/CLAUDE.md AGENTS.md GEMINI.md .agents .codex/config.toml .codex/CONTEXT.md .codex/CLAUDE.md .claude/mcp_config.json .agents/skills .agents/mcp_config.json .gemini/settings.json .gemini/CONTEXT.md .gemini/CLAUDE.md opencode.json .claude/skills/grill-me/SKILL.md .claude/skills/grill-with-docs/SKILL.md .claude/skills/grilling/SKILL.md .claude/skills/handoff/SKILL.md .claude/skills/to-questionnaire/SKILL.md .claude/skills/wait-what/SKILL.md .claude/skills/wayfinder/SKILL.md .claude/hooks/pre-compact-handoff.sh .claude/hooks/context-threshold-handoff.sh .claude/hooks/CONTEXT.md .claude/hooks/CLAUDE.md handoffs/CONTEXT.md handoffs/CLAUDE.md .claude/hooks/how-to-read-only.sh how-to/CONTEXT.md how-to/CLAUDE.md how-to/docs/CONTEXT.md how-to/docs/CLAUDE.md how-to/src/CONTEXT.md how-to/src/CLAUDE.md how-to/src/TEMPLATE-GUIDE/CONTEXT.md how-to/src/TEMPLATE-GUIDE/CLAUDE.md how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md how-to/src/TEMPLATE-GUIDE/the-data-root.md how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md how-to/workflows/CONTEXT.md how-to/workflows/CLAUDE.md"
+SM_SHARED="README.md CONTEXT.md .gitignore .mcp.json .claude/CLAUDE.md .claude/CONTEXT.md .claude/MEMORY.md .claude/settings.json .claude/skills/CONTEXT.md .claude/skills/CLAUDE.md AGENTS.md GEMINI.md .agents .codex/config.toml .codex/CONTEXT.md .codex/CLAUDE.md .claude/mcp_config.json .agents/skills .agents/mcp_config.json .gemini/settings.json .gemini/CONTEXT.md .gemini/CLAUDE.md opencode.json .claude/skills/grill-me/SKILL.md .claude/skills/grill-with-docs/SKILL.md .claude/skills/grilling/SKILL.md .claude/skills/handoff/SKILL.md .claude/skills/to-questionnaire/SKILL.md .claude/skills/wait-what/SKILL.md .claude/skills/wayfinder/SKILL.md .claude/hooks/pre-compact-handoff.sh .claude/hooks/context-threshold-handoff.sh .claude/hooks/CONTEXT.md .claude/hooks/CLAUDE.md handoffs/CONTEXT.md handoffs/CLAUDE.md .claude/hooks/how-to-read-only.sh how-to/CONTEXT.md how-to/CLAUDE.md how-to/docs/CONTEXT.md how-to/docs/CLAUDE.md how-to/src/CONTEXT.md how-to/src/CLAUDE.md how-to/src/TEMPLATE-GUIDE/CONTEXT.md how-to/src/TEMPLATE-GUIDE/CLAUDE.md how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md how-to/src/TEMPLATE-GUIDE/the-data-root.md how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md how-to/workflows/CONTEXT.md how-to/workflows/CLAUDE.md how-to/src/project/CONTEXT.md how-to/src/project/CLAUDE.md how-to/workflows/local/CONTEXT.md how-to/workflows/local/CLAUDE.md"
 SM_SHARED_RETIRED=".claude/mcp_config.json"
 # The two client folders that take an update gate of their own and no _skip_if_exists line, as
 # syntek-author's copier.yml writes them (D80): Copier creates an EMPTY folder on an update that
@@ -875,11 +881,11 @@ SM_CRASH_VERSION="v0.4.3"
 #
 # What media vendors byte for byte from ONE syntek-author release tag and never edits here: the
 # client files, the .agents/ folder's two entries, the MCP declarations, the working-practice
-# skills, hooks and handoffs pair, the guide guard and the user guide's thirteen family files
-# under how-to/ (D84), the data-root resolver and the permissions script under media's names,
+# skills, hooks and handoffs pair, the guide guard and the user guide's seventeen family files
+# under how-to/ (D84, D98), the data-root resolver and the permissions script under media's names,
 # the outside-link migration and the update script (both of repository scope), and four
 # blocks: the 'questions', 'migrations' and 'update' blocks of copier.yml and the
-# 'rules-web-tools' block of rules 06. Since 0.6.0 that is forty-three files and four blocks,
+# 'rules-web-tools' block of rules 06. Since 0.13.0 that is forty-seven files and four blocks (D98),
 # every entry of the tag's own manifest (D81). This repository's root family-shared.json
 # records each in the family's own format (format 1, owner syntek-media, release v + VERSION or
 # unreleased, each file's source, bytes, sha256 and mode, each link's target, each block's
@@ -894,7 +900,7 @@ SM_CRASH_VERSION="v0.4.3"
 # coexist-test.sh check 22 can tell one from a family file media has never heard of. Since
 # D81 (0.6.0) it is empty: media vendors every file and block the tag lists, so a family file
 # a later tag adds fails check 22 until it is adopted.
-SM_FAMILY_RELEASE="v0.12.0"
+SM_FAMILY_RELEASE="v0.13.0"
 SM_FAMILY_MANIFEST="family-shared.json"
 SM_FAMILY_OWNER="syntek-media"
 # destination path · source in this repository · scope (blank: project, under template/). The
@@ -939,8 +945,12 @@ how-to/src/TEMPLATE-GUIDE/CONTEXT.md                template/how-to/src/TEMPLATE
 how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md  template/how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md
 how-to/src/TEMPLATE-GUIDE/the-data-root.md          template/how-to/src/TEMPLATE-GUIDE/the-data-root.md
 how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md  template/how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md
+how-to/src/project/CLAUDE.md                        template/how-to/src/project/CLAUDE.md
+how-to/src/project/CONTEXT.md                       template/how-to/src/project/CONTEXT.md
 how-to/workflows/CLAUDE.md                          template/how-to/workflows/CLAUDE.md
 how-to/workflows/CONTEXT.md                         template/how-to/workflows/CONTEXT.md
+how-to/workflows/local/CLAUDE.md                    template/how-to/workflows/local/CLAUDE.md
+how-to/workflows/local/CONTEXT.md                   template/how-to/workflows/local/CONTEXT.md
 migrations/agents-outside-link.py           migrations/agents-outside-link.py            repository
 migrations/family-update.py                 migrations/family-update.py                  repository
 opencode.json                               template/opencode.json
@@ -1065,7 +1075,7 @@ SM_COMPANIONS="spelling grammar comprehension flow fact-check improve-section ad
 # The standalone settings seed (DESIGN.md D13). Arrays: the entries carry spaces. The deny list
 # ends, since 0.6.0, with the guide's one anchored Edit rule (D84; syntek-author D56), after
 # media's three and before the family's embed_graph_tool deny, as the seed orders them.
-SM_SETTINGS_DENY=("AskUserQuestion" "Edit(**/generated/**)" "Edit(**/renders/**)" "Edit(/how-to/**)")
+SM_SETTINGS_DENY=("AskUserQuestion" "Edit(**/generated/**)" "Edit(**/renders/**)" "Edit(/how-to/*.md)" "Edit(/how-to/docs/**)" "Edit(/how-to/src/*.md)" "Edit(/how-to/src/TEMPLATE-GUIDE/**)" "Edit(/how-to/workflows/*.md)" "Edit(/how-to/workflows/syntek-*/**)")
 # D90: the nine credit-spending ElevenLabs tools, allowed since 0.10.0 (no longer asked). Their
 # own list, so skill-conformance.sh check 21 reads them as ElevenLabs calls; they join the allows.
 SM_SETTINGS_CREDIT=(
@@ -1108,7 +1118,7 @@ SM_SETTINGS_FAMILY_ASK=(
 )
 SM_SETTINGS_FAMILY_DENY=("mcp__code-review-graph__embed_graph_tool")
 # The seed's hooks key: syntek-author's seed's hooks object, byte for byte as JSON, at
-# SM_FAMILY_RELEASE (D80; since 0.7.0 its v0.9.1, D81, D84; since 0.9.0 its v0.11.1, D89; since 0.11.0 its v0.12.0, D91): four
+# SM_FAMILY_RELEASE (D80; since 0.7.0 its v0.9.1, D81, D84; since 0.9.0 its v0.11.1, D89; since 0.11.0 its v0.12.0, D91; since 0.13.0 its v0.13.0, D98): four
 # handoff-hook entries in the silent `|| exit 0` form, the context-threshold handoff on
 # UserPromptSubmit, the pre-compact handoff on PreCompact (auto and manual) and on SessionStart
 # (compact, `compacted`); then two PreToolUse entries, the data-root guard and the guide guard
@@ -1228,7 +1238,7 @@ SM_AUTHOR_GUIDE_START="how-to/src/TEMPLATE-GUIDE/syntek-author/01-overview.md"
 SM_AUTHOR_GUIDE_WARNING="so this syntek-author is older than v0.6.0, which a combined project must not keep"
 # migrations/family-refresh.json, media's own refresh data in syntek-author D48's format (D81):
 # what shipped-seeds.sh check 31 holds it to. A one-way door: an entry 0.6.0 lists reaches every
-# project and cannot be withdrawn. The twenty-seven refresh paths and the restore folder are
+# project and cannot be withdrawn. The thirty-one refresh paths and the restore folder are
 # syntek-author's, verbatim (the thirteen working-practice files and D84's fourteen); the hooks
 # are its refresh data's hooks object, verbatim (the four handoff-hook entries and the guide
 # guard, never the data-root guard, which names no script under .claude/hooks/); the denies and
@@ -1237,8 +1247,10 @@ SM_AUTHOR_GUIDE_WARNING="so this syntek-author is older than v0.6.0, which a com
 # .claude/mcp_config.json (D76). "model" is never listed.
 SM_REFRESH_DATA="migrations/family-refresh.json"
 SM_REFRESH_TEMPLATE="syntek-media"
-SM_REFRESH_PATHS=".claude/hooks/CLAUDE.md .claude/hooks/CONTEXT.md .claude/hooks/context-threshold-handoff.sh .claude/hooks/how-to-read-only.sh .claude/hooks/pre-compact-handoff.sh .claude/skills/grill-me/SKILL.md .claude/skills/grill-with-docs/SKILL.md .claude/skills/grilling/SKILL.md .claude/skills/handoff/SKILL.md .claude/skills/to-questionnaire/SKILL.md .claude/skills/wait-what/SKILL.md .claude/skills/wayfinder/SKILL.md handoffs/CLAUDE.md handoffs/CONTEXT.md how-to/CLAUDE.md how-to/CONTEXT.md how-to/docs/CLAUDE.md how-to/docs/CONTEXT.md how-to/src/CLAUDE.md how-to/src/CONTEXT.md how-to/src/TEMPLATE-GUIDE/CLAUDE.md how-to/src/TEMPLATE-GUIDE/CONTEXT.md how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md how-to/src/TEMPLATE-GUIDE/the-data-root.md how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md how-to/workflows/CLAUDE.md how-to/workflows/CONTEXT.md"
+SM_REFRESH_PATHS=".claude/hooks/CLAUDE.md .claude/hooks/CONTEXT.md .claude/hooks/context-threshold-handoff.sh .claude/hooks/how-to-read-only.sh .claude/hooks/pre-compact-handoff.sh .claude/skills/grill-me/SKILL.md .claude/skills/grill-with-docs/SKILL.md .claude/skills/grilling/SKILL.md .claude/skills/handoff/SKILL.md .claude/skills/to-questionnaire/SKILL.md .claude/skills/wait-what/SKILL.md .claude/skills/wayfinder/SKILL.md handoffs/CLAUDE.md handoffs/CONTEXT.md how-to/CLAUDE.md how-to/CONTEXT.md how-to/docs/CLAUDE.md how-to/docs/CONTEXT.md how-to/src/CLAUDE.md how-to/src/CONTEXT.md how-to/src/TEMPLATE-GUIDE/CLAUDE.md how-to/src/TEMPLATE-GUIDE/CONTEXT.md how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md how-to/src/TEMPLATE-GUIDE/the-data-root.md how-to/src/TEMPLATE-GUIDE/updating-and-recovery.md how-to/src/project/CLAUDE.md how-to/src/project/CONTEXT.md how-to/workflows/CLAUDE.md how-to/workflows/CONTEXT.md how-to/workflows/local/CLAUDE.md how-to/workflows/local/CONTEXT.md"
 SM_REFRESH_RESTORE="how-to"
+# D98 (syntek-author D62): the one swap the refresh data lists, the guide's old single deny for the six.
+SM_REFRESH_SUPERSEDES='[{"key": "permissions.deny", "old": "Edit(/how-to/**)", "new": ["Edit(/how-to/*.md)", "Edit(/how-to/docs/**)", "Edit(/how-to/src/*.md)", "Edit(/how-to/src/TEMPLATE-GUIDE/**)", "Edit(/how-to/workflows/*.md)", "Edit(/how-to/workflows/syntek-*/**)"]}]'
 SM_REFRESH_TOP=("${SM_SETTINGS_TOP[@]}")
 SM_REFRESH_DENY=("${SM_SETTINGS_DENY[@]}" "${SM_SETTINGS_FAMILY_DENY[@]}")
 SM_REFRESH_ASK=("${SM_SETTINGS_ASK[@]}" "${SM_SETTINGS_FAMILY_ASK[@]}")
@@ -1257,7 +1269,7 @@ SM_REFRESH_MCP_FILES="$(printf '%s\t%s\n' .agents/mcp_config.json mcpServers .co
 # by a toolkit run inside template/ would otherwise ship into every project. So are
 # production/src/timing and production/src/scenes (D64, 0.3.0), for the same reason: a piece's
 # tracked timing or scene file written there by a toolkit run inside template/ would ship.
-SM_PAIR_ONLY_GLOBS="*/docs/project */workflows/local toolkit/local brand/src/design-system/fonts brand/src/exports brand/src/exports/large brand/src/voice brand/src/platforms scripts/src/pieces production/src/footage production/src/assets production/src/edits production/src/cards production/src/voiceover production/src/timing production/src/scenes production/src/audiobook publishing/src/cut-downs publishing/src/captions publishing/src/thumbnails publishing/src/posts publishing/src/podcast"
+SM_PAIR_ONLY_GLOBS="*/docs/project */workflows/local toolkit/local how-to/src/project brand/src/design-system/fonts brand/src/exports brand/src/exports/large brand/src/voice brand/src/platforms scripts/src/pieces production/src/footage production/src/assets production/src/edits production/src/cards production/src/voiceover production/src/timing production/src/scenes production/src/audiobook publishing/src/cut-downs publishing/src/captions publishing/src/thumbnails publishing/src/posts publishing/src/podcast"
 
 # The folder pair's exceptions (DESIGN.md D42): syntek-author's, verbatim — build/, .git/,
 # audio/, __pycache__/, node_modules/, .claude/rules/, the inside of each skill folder, each
@@ -2227,6 +2239,17 @@ if mode == "compare":
         def perm(d, kind):
             p = st(d).get("permissions") if isinstance(st(d).get("permissions"), dict) else {}
             return p.get(kind) if isinstance(p.get(kind), list) else []
+        # D98 (syntek-author D62): syntek-author's refresh also lists its own copy-only
+        # tooling/local/ pair, which is not family-shared: compare only the family's entries.
+        try:
+            fam = {e.get("path") for e in json.load(open(author / MANIFEST, encoding="utf-8")).get("files", []) if isinstance(e, dict)}
+        except (OSError, ValueError, AttributeError):
+            fam = None
+        if fam is not None and isinstance(ar.get("refresh"), list):
+            ar = dict(ar, refresh=[p for p in ar["refresh"] if p in fam])
+        if st(mr).get("supersedes") != st(ar).get("supersedes"):
+            say(f"media's {rd} supersedes {json.dumps(st(mr).get('supersedes'))[:160]} is not the --author tree's "
+                f"{json.dumps(st(ar).get('supersedes'))[:160]}: the swap of the guide's old deny is the family's, verbatim (DESIGN.md D98)")
         for key, why in (("refresh", "the family-shared files the update refreshes"), ("restore", "the folder the update restores")):
             if mr.get(key) != ar.get(key):
                 say(f"media's {rd} lists {key} {json.dumps(mr.get(key))[:160]}, the --author tree's {json.dumps(ar.get(key))[:160]}: "
@@ -2236,7 +2259,7 @@ if mode == "compare":
                 "verbatim (DESIGN.md D81)")
         # Every top-level value either template's refresh data lists, so a value a later tag adds
         # (outputStyle in v0.9.1, syntek-author D60) is caught, not only the ones media knew of.
-        for k in sorted({k for d in (st(mr), st(ar)) for k in d if k not in ("hooks", "permissions")}):
+        for k in sorted({k for d in (st(mr), st(ar)) for k in d if k not in ("hooks", "permissions", "supersedes")}):
             if st(mr).get(k, "absent") != st(ar).get(k, "absent"):
                 say(f"media's {rd} lists {k} {json.dumps(st(mr).get(k, 'absent'))}, the --author tree's {json.dumps(st(ar).get(k, 'absent'))} (DESIGN.md D81)")
         own_ask = [a for a in E["SMF_MEDIA_ASK"].splitlines() if a]
@@ -2687,6 +2710,53 @@ before, after = load(sys.argv[1]), load(sys.argv[2])
 listed = load(sys.argv[3]) if sys.argv[3] else None
 listed = (listed.get("settings") or {}) if isinstance(listed, dict) else {}
 out = []
+# D98 (syntek-author D62): the refresh data's supersedes swap replaces an old rule in place with
+# its new ones. Apply it to BEFORE, so the swap counts as offered and anything else still shows.
+# It mirrors the vendored family-update.py's 'swap' case: a well-formed entry (permissions.deny
+# or .ask, a non-empty new list without old), old still listed, and no allow of a file tool that
+# opens old's folder (then the script keeps the file as it was, and so does this model). The
+# script's 'declined', 'partial' and 'removed' cases change nothing here, so they need no model.
+import re
+FILE_RULE = re.compile(r"(Edit|Write|MultiEdit|NotebookEdit)\((.+)\)")
+def folder_of(rule):
+    m = FILE_RULE.fullmatch(rule) if isinstance(rule, str) else None
+    seg = re.sub(r"^(\./|/)+", "", m.group(2)).split("/")[0] if m else ""
+    return seg if seg and not any(c in seg for c in "*?[") else None
+def opens(spec, folder):
+    want = folder.casefold()
+    if spec.startswith(("//", "~/")):
+        return any(seg.casefold() == want for seg in spec.split("/"))
+    for seg in re.sub(r"^(\./|/)+", "", spec).split("/"):
+        if seg.casefold() == want:
+            return True
+        if seg != "**":
+            return False
+    return False
+def swapped(d):
+    if not isinstance(d, dict):
+        return d
+    d = json.loads(json.dumps(d))
+    allows = ((d.get("permissions") or {}).get("allow") or []) if isinstance(d.get("permissions"), dict) else []
+    for s in listed.get("supersedes") or []:
+        if not (isinstance(s, dict) and s.get("key") in ("permissions.deny", "permissions.ask")
+                and isinstance(s.get("old"), str) and isinstance(s.get("new"), list) and s["new"]
+                and all(isinstance(w, str) for w in s["new"]) and s["old"] not in s["new"]):
+            continue
+        rules = d["permissions"].get(s["key"].split(".", 1)[1]) if isinstance(d.get("permissions"), dict) else None
+        if not isinstance(rules, list) or s["old"] not in rules:
+            continue
+        folder = folder_of(s["old"])
+        if folder and any(FILE_RULE.fullmatch(a) and opens(FILE_RULE.fullmatch(a).group(2), folder)
+                          for a in allows if isinstance(a, str)):
+            continue
+        at = rules.index(s["old"])
+        fresh = [r for r in dict.fromkeys(s["new"]) if r not in rules]
+        rules[at:at + 1] = fresh
+        while s["old"] in rules:
+            rules.remove(s["old"])
+    return d
+before = swapped(before)
+listed = {k: v for k, v in listed.items() if k != "supersedes"}
 if before is None and after is None:
     sys.exit(0)
 if not isinstance(before, dict) or not isinstance(after, dict):

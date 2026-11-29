@@ -110,9 +110,22 @@ The permissions script, `.claude/syntek-*-permissions.py`, reads those rules and
 Each template ships its own copy under its own name, and the copies are the same bytes, so either gives the same result.
 It needs Python 3.14 or later: on an older Python it says in a framed message that it did NOT run, and changes nothing.
 It reports every rule a client cannot hold, and why.
-Of the other clients, only OpenCode can hold, in its own file, the deny that stops sessions editing the user guide.
-Antigravity keeps its permissions in the app, so for it the script lists what to set there, the guide's deny included.
-In Codex and Gemini CLI, which cannot hold the deny, the project's rules alone keep a session from editing the guide.
+Of the other clients, only OpenCode can hold, in its own file, the denies that stop sessions editing the user guide.
+Antigravity keeps its permissions in the app, so for it the script lists what to set there, the guide's two folder denies included.
+In Codex and Gemini CLI, which cannot hold the denies, the project's rules alone keep a session from editing the guide.
+
+The guide has two folders of your own, `how-to/src/project/` for your chapters and `how-to/workflows/local/` for your procedures.
+The `opencode.json` a template writes denies every edit under `how-to/`, then asks you before an edit in either of your folders, because in OpenCode the last rule that matches wins.
+After those come the denies for `how-to/docs/` and `how-to/src/TEMPLATE-GUIDE/`, which the permissions script also writes.
+Your `opencode.json` is written only when it is missing, so a project that had one before keeps its old rules, and OpenCode still refuses every edit in your two folders.
+To open them, add these two entries to the `permissions` list of your `opencode.json` by hand, straight after the entry whose resource is `how-to/*`:
+
+```json
+{ "action": "edit", "resource": "how-to/src/project/*", "effect": "ask" },
+{ "action": "edit", "resource": "how-to/workflows/local/*", "effect": "ask" },
+```
+
+Keep them after that deny, never before it, or the deny wins and the asks do nothing.
 The `for` loop in these commands runs the first copy of the script it finds, whichever template wrote it.
 This command shows the plan and any rule a client file is missing, and changes nothing:
 

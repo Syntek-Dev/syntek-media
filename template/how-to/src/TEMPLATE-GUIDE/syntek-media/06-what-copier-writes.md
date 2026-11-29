@@ -31,6 +31,7 @@ This chapter names the kinds, then says what a copy does, what an update does, a
 - Some of them are **family-shared**: every template of the family ships them byte for byte, so a project with two templates keeps one copy.
 - The family-shared files are the working-practice skills, such as `handoff` and `grill-me`, the hooks in `.claude/hooks/`, the pair of `handoffs/`, the guide's shared files, `.mcp.json` and the coding agents' files.
 - The rest, such as `README.md` and `.claude/settings.json`, are syntek-media's own copy-only files.
+- The guide's two folders of yours, `how-to/src/project/` for chapters and `how-to/workflows/local/` for procedures, arrive holding only their family-shared pair.
 
 ## What a copy does
 
@@ -73,6 +74,7 @@ Its list holds the working-practice skills, the hooks and their pair, the pair o
 - Outside the guide, a listed file you deleted stays deleted.
 - It adds the listed settings entries, top-level settings and MCP servers to the files that lack them, once each.
 - It never adds back one it has offered before, never removes or reorders one of yours, and never weakens one.
+- Its one replacement is the guide's old single deny, `Edit(/how-to/**)`, which it swaps for six narrower ones where no allow of yours opens `how-to/`.
 - Where it leaves one out because a committed version of the file held it, it names it once, in one line.
 - It never creates a coding agent's files, and only adds the MCP servers to a recorded client's file that already exists.
 
@@ -82,6 +84,7 @@ Its list holds the working-practice skills, the hooks and their pair, the pair o
 - What you had stays in Git, and the report gives the command that shows it.
 - A copy restores nothing, and neither does an update whose script does not run to the end, such as one on a Python older than 3.14.
 - The next update that runs in full puts the guide back.
+- It never restores, writes or lists a file in `how-to/src/project/` or `how-to/workflows/local/`, which are yours.
 
 ## The update report
 
@@ -109,7 +112,8 @@ The update that first brings this guide, into 0.6.0, prints a report once that n
 - Your work: pieces, register rows, plans, packages, and every file in a folder the template only signposts.
 - A seed that exists, apart from the deletion that comes with removing its platform or media kind.
 - A copy-only file the update script does not list, apart from the settings entries and servers added once.
-- A file that belongs to no template, your own files under `how-to/` included, though no session may edit them there.
+- A file that belongs to no template, such as a chapter of yours in `how-to/src/project/` or a procedure in `how-to/workflows/local/`.
+- A file of yours anywhere else under `how-to/`, though no session may edit it there.
 - A file Git ignores, such as a render or a take.
 
 The one change that deletes work of yours is removing a platform or a media kind, which `how-to/src/TEMPLATE-GUIDE/syntek-media/11-platforms-and-media-kinds.md` explains.
@@ -117,7 +121,7 @@ The one change that deletes work of yours is removing a platform or a media kind
 ## Where the rules live
 
 - `.claude/rules/syntek-media/01-layout-and-routing.md` Section 8: who owns which files, and the full list of seeds.
-- `.claude/rules/syntek-media/06-global-rules.md` Section 3: the guide is read-only.
+- `.claude/rules/syntek-media/06-global-rules.md` Section 3: the guide is read-only, but for your two folders.
 - `.claude/rules/syntek-media/06-global-rules.md` Section 11: answers change through Copier, and what a removal deletes.
 - `how-to/docs/syntek-media/updating-the-template.md`: what an update changes, and why it is run as it is.
 - `how-to/workflows/syntek-media/04-update-the-template/`: the update, with every command.

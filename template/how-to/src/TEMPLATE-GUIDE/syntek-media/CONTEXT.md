@@ -2,8 +2,9 @@
 
 The chapters of syntek-media's user guide: how the audio and video side of this project works,
 in plain English, for the person whose project it is. They are numbered from 01, frozen and
-append-only, and the table under 'What's here' gives the order to read them in. Like the rest of
-`how-to/`, this folder is read-only: read it, and never edit it.
+append-only, and the table under 'What's here' gives the order to read them in. Like every
+template's folder of `how-to/`, this folder is read-only: read it, and never edit it. Chapters of
+the project's own are in `how-to/src/project/`.
 
 ## Directory Tree
 
