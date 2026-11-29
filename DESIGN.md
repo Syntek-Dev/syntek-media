@@ -1,6 +1,6 @@
 # DESIGN.md — syntek-media
 
-**Last Updated**: 22/11/2026 **Version**: 0.12.0 **Maintained By**: Syntek Studio
+**Last Updated**: 29/11/2026 **Version**: 0.13.0 **Maintained By**: Syntek Studio
 **Language**: British English (en_GB)
 
 The build contract for `syntek-media`, a Copier template that adds audio and video production to a repository, in three brand kinds:
@@ -421,6 +421,19 @@ as history; new rows name the app, its version and the project file's label ther
 you may rename the header to Made in by hand. The @dsCard first line of each preview
 card stays and is still checked. An app's export with sound is footage, its loudness
 set by media.py, never by the app (D94). No migration runs.
+
+Updating to 0.13.0: the user guide gains two folders of your own, how-to/src/project/ for
+your own guide chapters and how-to/workflows/local/ for your own how-to procedures, each
+arriving with only its CONTEXT.md and CLAUDE.md; a folder there with a media procedure's slug
+replaces it, run as its folder says (D98). The rest of how-to/ stays read-only. Where
+.claude/settings.json still holds the guide's single Edit(/how-to/**) deny and no allow of
+yours opens how-to/, the update swaps it in place for six narrower denies that leave the two
+folders open; otherwise it changes nothing and says so. An existing opencode.json is never
+rewritten: add its two asks by hand, as
+how-to/src/TEMPLATE-GUIDE/agent-clients-and-mcp.md says. toolkit/local/ is new too, for your
+own scripts, data and notes; a script there runs without a prompt where the toolkit's own
+does (D97). Update syntek-author to v0.13.0 first where the project holds it. No migration
+runs.
 
 BRAND_KIND never changes: the update refuses it, because a different brand kind is a new
 project. After a platform or media-kind change, edit by hand the files that describe your
