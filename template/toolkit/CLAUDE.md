@@ -131,8 +131,9 @@ deliverable is one line and a failed render says exactly what failed.
 
 ## Output & naming
 
-- **Template-owned:** every file here; `copier update` replaces them. The modules carry a usage
-  docstring and exit codes (0 done or clean, 1 a finding, 2 could not run).
+- **Template-owned:** every file here but `local/`; `copier update` replaces them. `local/` is
+  the author's own tooling and has its own pair. The modules carry a usage docstring and exit
+  codes (0 done or clean, 1 a finding, 2 could not run).
 - **Generated (never hand-edit):** masters (`<piece>.master.mp4` or `.wav`) and extracts in
   `production/src/renders/<piece>/`, and card PNGs (`<piece>.<card>.<W>x<H>[.transparent].png`)
   in its cards folder; deliverables

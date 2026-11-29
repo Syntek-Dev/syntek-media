@@ -7,11 +7,15 @@ All notable changes to syntek-media are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
-Dates are DD/MM/YYYY. The design behind every entry is `DESIGN.md`; entries cite it by decision (D1–D76 and D80–D96; D77–D79 are reserved) or section.
+Dates are DD/MM/YYYY. The design behind every entry is `DESIGN.md`; entries cite it by decision (D1–D76 and D80–D97; D77–D79 are reserved) or section.
 
 ---
 
 ## [Unreleased]
+
+### Added
+
+- **`toolkit/local/`, the owner's own tooling** (D97; amends D8 and D20; DESIGN.md Sections 3.1, 3.3, 3.4, 4.1 and 4.2). An author-owned, pair-only folder beside the toolkit for the project's own scripts, data and notes. The template ships only its `CONTEXT.md` and `CLAUDE.md`, both added to `_skip_if_exists` with the other author-filled index pairs (eighteen files, 94 lines). `toolkit/.gitignore` keeps `__pycache__/` under it out of Git. Nothing the template ships reads the folder. The seed's `python3 toolkit/*.py` allow matches a script there, so it runs without a prompt, as the maintainer decided on 29/11/2026; the folder's pair, `toolkit/CONTEXT.md` and chapter 10 ('Customising') say so. `toolkit/` stays template-owned but `local/`, and rules 01, the README's ownership classes, the toolkit's pair and chapter 6 ('What Copier writes') say that too. The audit catalogue in `_common.sh` gains the folder in `SM_PATHS`, `SM_INDEX_SEEDS` and `SM_PAIR_ONLY_GLOBS`. No migration: an update adds the pair where absent.
 
 ### Changed
 

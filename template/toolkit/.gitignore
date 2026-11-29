@@ -10,3 +10,4 @@
 # The rule sits here rather than in the root .gitignore because the root file belongs to
 # whichever template wrote it first, and the toolkit is media's own.
 /__pycache__/
+/local/**/__pycache__/

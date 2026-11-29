@@ -754,6 +754,7 @@ always        d  publishing/workflows/06-record-a-publication
 always        d  publishing/workflows/07-refresh-the-platform-specs
 p:podcast     d  publishing/workflows/08-publish-the-podcast-feed
 always        f  toolkit/.gitignore
+always        d  toolkit/local
 always        f  toolkit/media.py
 always        f  toolkit/media_common.py
 always        f  toolkit/media_video.py
@@ -989,7 +990,8 @@ is_family_entry() { # $1 = a top-level entry, or .claude/<entry>
   return 1
 }
 
-# Seeds (DESIGN.md Section 3.1): twenty-six, then the sixteen author-filled index-pair files.
+# Seeds (DESIGN.md Section 3.1): twenty-six, then the eighteen author-filled index-pair files
+# (each layer's docs/project/ and workflows/local/, then toolkit/local/, D97).
 SM_REGISTER_SEEDS="brand/src/design-register.md scripts/src/piece-register.md production/src/rights-register.md production/src/credits-log.md publishing/src/schedule.md publishing/src/publish-log.md"
 SM_TOML_SEEDS="brand/src/platforms/overrides.toml production/src/footage/manifest.toml"
 SM_PLATFORM_SEEDS="$(for p in $SM_PLATFORMS; do printf 'brand/src/platforms/%s.md ' "$p"; done)"
@@ -998,7 +1000,7 @@ SM_PREVIEW_SEEDS="$(for c in colors type spacing brand captions thumbnail card; 
 SM_PREVIEW_SEEDS="${SM_PREVIEW_SEEDS% }"
 SM_BRAND_SEEDS="brand/src/design-system/tokens.css brand/src/design-system/previews/thumbnail.html brand/src/design-system/previews/card.html brand/src/voice/voice.md $SM_PLATFORM_SEEDS"
 SM_INDEX_SEEDS="$(for l in $SM_LAYERS; do for d in docs/project workflows/local; do printf '%s/%s/CONTEXT.md %s/%s/CLAUDE.md ' "$l" "$d" "$l" "$d"; done; done)"
-SM_INDEX_SEEDS="${SM_INDEX_SEEDS% }"
+SM_INDEX_SEEDS="${SM_INDEX_SEEDS}toolkit/local/CONTEXT.md toolkit/local/CLAUDE.md"
 SM_SEEDS="$SM_REGISTER_SEEDS $SM_TOML_SEEDS brand/src/design-system/tokens.css $SM_PREVIEW_SEEDS brand/src/voice/voice.md $SM_PLATFORM_SEEDS $SM_INDEX_SEEDS"
 
 # Seed-once examples (DESIGN.md Section 3.2, D43): eight _exclude lines.
@@ -1255,7 +1257,7 @@ SM_REFRESH_MCP_FILES="$(printf '%s\t%s\n' .agents/mcp_config.json mcpServers .co
 # by a toolkit run inside template/ would otherwise ship into every project. So are
 # production/src/timing and production/src/scenes (D64, 0.3.0), for the same reason: a piece's
 # tracked timing or scene file written there by a toolkit run inside template/ would ship.
-SM_PAIR_ONLY_GLOBS="*/docs/project */workflows/local brand/src/design-system/fonts brand/src/exports brand/src/exports/large brand/src/voice brand/src/platforms scripts/src/pieces production/src/footage production/src/assets production/src/edits production/src/cards production/src/voiceover production/src/timing production/src/scenes production/src/audiobook publishing/src/cut-downs publishing/src/captions publishing/src/thumbnails publishing/src/posts publishing/src/podcast"
+SM_PAIR_ONLY_GLOBS="*/docs/project */workflows/local toolkit/local brand/src/design-system/fonts brand/src/exports brand/src/exports/large brand/src/voice brand/src/platforms scripts/src/pieces production/src/footage production/src/assets production/src/edits production/src/cards production/src/voiceover production/src/timing production/src/scenes production/src/audiobook publishing/src/cut-downs publishing/src/captions publishing/src/thumbnails publishing/src/posts publishing/src/podcast"
 
 # The folder pair's exceptions (DESIGN.md D42): syntek-author's, verbatim — build/, .git/,
 # audio/, __pycache__/, node_modules/, .claude/rules/, the inside of each skill folder, each

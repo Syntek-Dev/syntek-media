@@ -8,14 +8,14 @@ This chapter names the kinds, then says what a copy does, what an update does, a
 
 **Template-owned files** belong to the template, and every update brings its changes to them.
 
-- They are the media rules in `.claude/rules/syntek-media/`, the media skills and their mode files, every `docs/reference/` guide and numbered workflow, and `toolkit/`.
+- They are the media rules in `.claude/rules/syntek-media/`, the media skills and their mode files, every `docs/reference/` guide and numbered workflow, and `toolkit/` but `toolkit/local/`.
 - They also include most folders' `CONTEXT.md` and `CLAUDE.md`, the bridge `.claude/syntek-media-agents.md`, the data-root and permissions scripts beside it, and this guide's files under its `syntek-media/` folders.
 - Never edit one: `how-to/src/TEMPLATE-GUIDE/syntek-media/10-customising.md` shows where your own way goes instead.
 
 **Seeds** are written once, empty of entries, for you to fill in, and are yours from then on.
 
 - They include the design tokens and preview cards, the spoken voice, the platform profiles and their overrides, the piece register, the rights register, the credits log, the footage manifest, the schedule and the publish log.
-- Every layer's `docs/project/` and `workflows/local/` pair is a seed too.
+- Every layer's `docs/project/` and `workflows/local/` pair, and the `toolkit/local/` pair, is a seed too.
 - `.claude/rules/syntek-media/01-layout-and-routing.md` Section 8 lists them all.
 
 **The worked example** is one piece carried from its brief to its post package, written only where you answered `SEED_EXAMPLES` on.

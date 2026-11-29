@@ -11,13 +11,14 @@ Everything you write is yours, and no update ever touches it.
 - The seeds are yours: the registers and logs, the footage manifest, the schedule, `brand/src/design-system/tokens.css`, `brand/src/voice/voice.md`, the platform profiles and `brand/src/platforms/overrides.toml`.
 - A seed you delete comes back empty at the next update, because the skills read it by its path.
 - Each layer's `docs/project/` and `workflows/local/` are yours, for guides and procedures of your own.
+- `toolkit/local/` is yours, for scripts, data and notes of your own; a Python script there runs without a permission prompt, so keep only scripts you trust in it.
 - A skill of your own goes in a new folder under `.claude/skills/`, with a name that collides with no skill of either template, and no update touches it.
 - The shared files a copy writes only where they are missing, such as `README.md`, `CONTEXT.md`, `.claude/CLAUDE.md` and `.claude/MEMORY.md`, are yours to edit too.
 
 ## What is the template's
 
 - The rules in `.claude/rules/syntek-media/`, the media skills with their mode files, and the bridge `.claude/syntek-media-agents.md` are the template's.
-- So are every layer's `docs/reference/` guides and numbered workflows, all of `toolkit/`, and this template's folders in the guide.
+- So are every layer's `docs/reference/` guides and numbered workflows, all of `toolkit/` but `toolkit/local/`, and this template's folders in the guide.
 - Never edit one of them.
 - Every update merges the template's changes with your edit, and where you both changed the same lines it leaves a conflict, with both versions in the file for you to sort out.
 - If a rule looks wrong to you, ask Claude to report it with a proposed wording.

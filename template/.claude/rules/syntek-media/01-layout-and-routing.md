@@ -55,8 +55,8 @@ The writing router of syntek-author, where present, reads only the layers its ow
 
 - **Production layers** hold content made through repeatable, multi-step procedures, so each
   splits into the same sublayers (Section 4).
-- **The supporting layer**, `toolkit/`, is run, not produced inside; it stays flat
-  (`.claude/rules/syntek-media/04-toolkit-pipeline.md`).
+- **The supporting layer**, `toolkit/`, is run, not produced inside; it stays flat but for the
+  author's `toolkit/local/` (`.claude/rules/syntek-media/04-toolkit-pipeline.md`).
 - **Generated output** (each renders and generated folder in `production/src/` and
   `publishing/src/`) is git-ignored by the nested `.gitignore` files, never hand-edited, and can
   be made again, except an approved take or audiobook master, which is archived as source media.
@@ -68,7 +68,8 @@ The writing router of syntek-author, where present, reads only the layers its ow
   says, step by step with its `CHECKLIST.md` open, stopping for the author at every step that
   changes the template's files or a settings file; `run-media-workflow` never routes one. The
   author's own guides, procedures and notes go in a layer's `docs/project/` or
-  `workflows/local/`, or in the project rules (Section 10).
+  `workflows/local/`, the author's own scripts in `toolkit/local/`, or in the project rules
+  (Section 10).
 - **Media has no working folders of its own.** The `handoffs/` folder is family-shared: media
   ships only its pair, as syntek-author does. The assets folder at the root is syntek-author's,
   where it is applied; media's binaries live in its own layers. The learning folder at the root
@@ -178,19 +179,19 @@ files and registers carry no `model:` key (`.claude/rules/syntek-media/05-model-
 
 | Class | What `copier update` does | Files |
 |---|---|---|
-| **Template-owned** | merges the template's changes in | `.claude/rules/syntek-media/**`, the media skills' folders, the `MEDIA-` mode files beside the family-shared skills, the bridge and the data-root and permissions scripts and map in `.claude/` (each named `syntek-media-…`), every `docs/reference/` and `workflows/NN-name/`, the governance pairs (except the seeded ones), `toolkit/**`, every nested `.gitignore` and `.gitattributes`, the READMEs of the generated, renders and raw folders, Copier's `.copier-answers.syntek-media.yml`, and media's guides, chapters and procedures under the three folders of `how-to/` named syntek-media, which every full update also puts back where they differ, a deletion included |
+| **Template-owned** | merges the template's changes in | `.claude/rules/syntek-media/**`, the media skills' folders, the `MEDIA-` mode files beside the family-shared skills, the bridge and the data-root and permissions scripts and map in `.claude/` (each named `syntek-media-…`), every `docs/reference/` and `workflows/NN-name/`, the governance pairs (except the seeded ones), `toolkit/**` but `toolkit/local/`, every nested `.gitignore` and `.gitattributes`, the READMEs of the generated, renders and raw folders, Copier's `.copier-answers.syntek-media.yml`, and media's guides, chapters and procedures under the three folders of `how-to/` named syntek-media, which every full update also puts back where they differ, a deletion included |
 | **Seed-if-missing** | creates the file only if it is absent, then never touches it | the seeds below |
 | **Copy-only shared** | written by a copy only where absent and never rendered by an update; after the render, the family update script (Python 3.14 or later) acts on the family-shared ones, `settings.json` and the MCP files | the shared files below |
 | **Seed-once example** | ships at generation only; once deleted, stays deleted | the worked example piece, when one was generated |
-| **Author-owned** | never touches | everything you write: pieces, register rows, `docs/project/` guides, `workflows/local/` procedures, edit lists, cards, plans and packages, the lessons `media-teach` writes, and the resolver's storage manifest in the footage folder |
+| **Author-owned** | never touches | everything you write: pieces, register rows, `docs/project/` guides, `workflows/local/` procedures, `toolkit/local/` tooling, edit lists, cards, plans and packages, the lessons `media-teach` writes, and the resolver's storage manifest in the footage folder |
 
 **Seeds** (deleting one brings back the empty seed; a platform's profile goes with its
 platform): the design register, `tokens.css` and the preview cards of `brand/src/`,
 `brand/src/voice/voice.md`, the platform profiles and `overrides.toml` in
 `brand/src/platforms/`, `scripts/src/piece-register.md`, `production/src/rights-register.md`,
 `production/src/credits-log.md`, `production/src/footage/manifest.toml`,
-`publishing/src/schedule.md`, `publishing/src/publish-log.md`, and every layer's `docs/project/`
-and `workflows/local/` pair.
+`publishing/src/schedule.md`, `publishing/src/publish-log.md`, every layer's `docs/project/`
+and `workflows/local/` pair, and the `toolkit/local/` pair.
 
 **The shared files** (`README.md`, `CONTEXT.md`, `.gitignore`, `.mcp.json`, in `.claude/`
 `CLAUDE.md`, `CONTEXT.md`, `MEMORY.md`, `settings.json` and the `skills/` pair, and each coding

@@ -7,7 +7,7 @@ It is minimal: standard-library Python driving ffmpeg and ffprobe, with heavy de
 pinned PEP 723 scripts; no server or web interface. The network is reached deliberately only by
 the author's `transcribe fetch`, uv's first package install, and two author-approved paid calls:
 `score run` and `voice remix run`. Run it from the repository root;
-you do not keep work here. The rules it serves live in
+you do not keep work here (your own tooling goes in `local/`). The rules it serves live in
 `.claude/rules/syntek-media/04-toolkit-pipeline.md`; if the two ever disagree, `--help` is right
 and the rules file is reported as stale.
 
@@ -33,6 +33,7 @@ toolkit/
 ├── card.py             ← HTML and CSS to PNG in headless Chromium (uv run; Playwright 1.64.0, pinned)
 ├── scene.py            ← deterministic scenes to stills and native masters (pinned Playwright)
 ├── transcribe.py       ← offline known-word alignment; WhisperX 3.8.6, Python >=3.10,<3.14
+├── local/              ← yours: the project's own scripts, data and notes (the pair only ships)
 ├── data/               ← dated delivery specs and the versioned Jev editorial rubric
 └── templates/          ← thumbnail.html and card.html, fallbacks for the brand's two layouts; board.html, boards' page
 ```
@@ -109,6 +110,10 @@ toolkit/
 - `templates/` — the layouts a piece copies only where the brand has no
   `brand/src/design-system/previews/thumbnail.html` or
   `brand/src/design-system/previews/card.html` of its own.
+- `local/` — **the author's own tooling**, author-owned: the template ships only its pair and
+  `copier update` never touches what you put there. Nothing in the toolkit reads it; a script
+  there runs without a permission prompt wherever `.claude/settings.json` allows the toolkit's own,
+  as the seeded one does.
 - **Exit codes, everywhere:** 0 done and verified, or clean; 1 a finding, or an output that failed
   its verification; 2 could not run (bad arguments, a missing input, a missing tool named with its
   install hint, or the tool itself failed).

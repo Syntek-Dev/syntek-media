@@ -654,7 +654,8 @@ _skip_if_exists:
   - /publishing/src/schedule.md
   - /publishing/src/publish-log.md
   # ── Author-filled index pairs (DESIGN.md Section 3.1): the author adds a row to each
-  #    docs/project/ and workflows/local/ pair, so an update must never merge into them ──
+  #    docs/project/ and workflows/local/ pair, and toolkit/local/'s (D97), so an update must
+  #    never merge into them ──
   - /brand/docs/project/CONTEXT.md
   - /brand/docs/project/CLAUDE.md
   - /brand/workflows/local/CONTEXT.md
@@ -671,6 +672,8 @@ _skip_if_exists:
   - /publishing/docs/project/CLAUDE.md
   - /publishing/workflows/local/CONTEXT.md
   - /publishing/workflows/local/CLAUDE.md
+  - /toolkit/local/CONTEXT.md
+  - /toolkit/local/CLAUDE.md
 
 # ── Identity ─────────────────────────────────────────────────────────────────
 
